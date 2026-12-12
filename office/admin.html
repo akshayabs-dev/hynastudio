@@ -5201,8 +5201,8 @@
         <div class="av" style="width:34px;height:34px"><img id="sf-user-av" src="/office/assets/hyna_logo.jpg"
             alt="HynaStudio"></div>
         <div class="nm" style="font-size:12px;flex:1">
-          HynaStudio
-          <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">Enterprise Core</small>
+          Vignesh V L
+          <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">Founder &amp; CEO</small>
         </div>
         <button class="logout-btn" onclick="window.location.href='/office'" title="Logout">⏻</button>
       </div>
@@ -5743,15 +5743,16 @@
 
     const nav = adminNavSections.flatMap(s => s.items);
 
-    // Update badge text and footer role label
+    // Update badge text and footer role label (only show actual role)
     const badgeEl = document.querySelector('.badge');
-    if (badgeEl) badgeEl.innerHTML = '‹ ' + (roleBadgeMap[userRole] || 'ADMIN');
+    if (badgeEl && badgeEl.id !== 'dash-mode-badge') badgeEl.innerHTML = '‹ ' + (roleBadgeMap[userRole] || 'ADMIN');
+    const initialRoleLabel = userRole === 'admin' ? 'Admin' : 'Founder & CEO';
     const sideRoleEl = document.getElementById('side-role-label');
-    if (sideRoleEl) sideRoleEl.textContent = 'Office of the CEO';
+    if (sideRoleEl) sideRoleEl.textContent = initialRoleLabel;
     const sideNmEl = document.querySelector('.side-footer .nm');
     if (sideNmEl) {
-      const adminLabel = sessionStorage.getItem('hyna_user_name') || 'Vignesh';
-      sideNmEl.innerHTML = `${esc(adminLabel)} <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">Admin Console</small>`;
+      const adminLabel = sessionStorage.getItem('hyna_user_name') || 'Vignesh V L';
+      sideNmEl.innerHTML = `${esc(adminLabel)} <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">${esc(initialRoleLabel)}</small>`;
     }
     const tbUserNameEl = document.getElementById('tb-user-name');
     const tbUserEmailEl = document.getElementById('tb-user-email');

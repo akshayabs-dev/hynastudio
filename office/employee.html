@@ -2729,10 +2729,10 @@
       </div>
       <div class="nav-container" id="nav"></div>
       <div class="side-footer">
-        <div class="av" style="width:34px;height:34px"><img src="/office/assets/hyna_logo.jpg" alt="HynaStudio"></div>
+        <div class="av" style="width:34px;height:34px"><img id="sf-user-av" src="/office/assets/hyna_logo.jpg" alt="HynaStudio"></div>
         <div class="nm" style="font-size:12px;flex:1">
           HynaStudio
-          <small id="side-role-label" style="font-size:10px;color:var(--ac);font-weight:700">Enterprise Core</small>
+          <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">Employee</small>
         </div>
         <button class="logout-btn" onclick="window.location.href='/office'" title="Logout">⏻</button>
       </div>
@@ -2773,7 +2773,7 @@
             <span id="notif-count" class="tb-notif-badge hide">0</span>
           </button>
           <div class="tb-profile" onclick="go('settings','Setting')" title="Account Settings">
-            <div class="av"><img src="/office/assets/hyna_logo.jpg" alt="HynaStudio Employee"></div>
+            <div class="av"><img id="tb-user-av" src="/office/assets/hyna_logo.jpg" alt="HynaStudio Employee"></div>
             <div class="tb-user-meta">
               <div class="tb-user-name" id="tb-user-name">Staff Member</div>
               <div class="tb-user-email" id="tb-user-email">employee@hynastudio.com</div>
@@ -3224,15 +3224,17 @@
 
     const nav = employeeNavSections.flatMap(s => s.items);
 
-    // Update badge text and footer role label
+    // Update badge text and footer role label (only show actual user role/designation)
+    const roleLabelTitleMap = { ceo: 'Founder & CEO', admin: 'Admin', manager: 'Manager', hr: 'HR Admin', employee: 'Employee' };
+    const initialRoleTitle = roleLabelTitleMap[userRole] || 'Employee';
     const badgeEl = document.querySelector('.badge');
-    if (badgeEl) badgeEl.innerHTML = '‹ ' + (roleBadgeMap[userRole] || 'EMPLOYEE');
+    if (badgeEl && badgeEl.id !== 'dash-mode-badge') badgeEl.innerHTML = '‹ ' + (roleBadgeMap[userRole] || 'EMPLOYEE');
     const sideRoleEl = document.getElementById('side-role-label');
-    if (sideRoleEl) sideRoleEl.textContent = 'Staff Portal - ' + (roleBadgeMap[userRole] || 'EMPLOYEE');
+    if (sideRoleEl) sideRoleEl.textContent = initialRoleTitle;
     const sideNmEl = document.querySelector('.side-footer .nm');
     if (sideNmEl) {
       const actorName = sessionStorage.getItem('hyna_user_name') || 'Staff Member';
-      sideNmEl.innerHTML = `${esc(actorName)} <small id="side-role-label" style="font-size:10px;color:var(--mu);font-weight:600">Staff Portal - ${roleBadgeMap[userRole] || 'EMPLOYEE'}</small>`;
+      sideNmEl.innerHTML = `${esc(actorName)} <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">${esc(initialRoleTitle)}</small>`;
     }
     const tbUserNameEl = document.getElementById('tb-user-name');
     const tbUserEmailEl = document.getElementById('tb-user-email');
@@ -3691,7 +3693,9 @@
         if (match) {
           return {
             id: match.id,
-            role: "employee",
+            role: storedRole && storedRole !== "employee" ? storedRole : "employee",
+            designation: match.designation || "",
+            department: match.department || "",
             email: match.email,
             name: match.name,
             initials: match.initials
@@ -3700,7 +3704,9 @@
 
         return {
           id: storedId || ("guest_" + (email || storedRole)),
-          role: "employee",
+          role: storedRole || "employee",
+          designation: "",
+          department: "",
           email: email || "employee@hynastudio.com",
           name: storedName || "Employee"
         };
@@ -5770,6 +5776,7 @@
                 cur.updatedAt = new Date().toISOString();
                 dbNow.employee_profiles[myEmpId] = cur;
                 HynaDB.save(dbNow);
+                if (typeof syncEmployeeShellIdentity === "function") syncEmployeeShellIdentity();
                 renderEmployeeModule("settings", "Setting");
                 toast("Profile photo saved", "ok");
               };
@@ -5788,6 +5795,7 @@
             cur.updatedAt = new Date().toISOString();
             dbNow.employee_profiles[myEmpId] = cur;
             HynaDB.save(dbNow);
+            if (typeof syncEmployeeShellIdentity === "function") syncEmployeeShellIdentity();
             renderEmployeeModule("settings", "Setting");
             toast("Profile photo removed");
           };
@@ -5832,8 +5840,7 @@
             }
             HynaDB.save(dbNow);
             try { sessionStorage.setItem("hyna_user_name", nextProf.fullName); } catch (e) {}
-            const tbN = document.getElementById("tb-user-name");
-            if (tbN) tbN.textContent = nextProf.fullName;
+            if (typeof syncEmployeeShellIdentity === "function") syncEmployeeShellIdentity();
             renderEmployeeModule("settings", "Setting");
             toast("Profile settings saved to Team Directory", "ok");
           };
@@ -8841,14 +8848,55 @@ Chief Executive Officer | HynaStudio`;
     /* Initialize Swipe Track Interactions */
     initSwipeInteraction();
 
-    /* Initialize Application */
-    if (typeof HynaDB !== "undefined") {
-      const topUser = HynaDB.resolveCurrentUser();
-      const tbN = document.getElementById('tb-user-name');
-      const tbE = document.getElementById('tb-user-email');
-      if (tbN && topUser.name) tbN.textContent = topUser.name;
-      if (tbE && topUser.email) tbE.textContent = topUser.email;
+    function resolveEmployeeDisplayRole(prof, empRec, fallbackRoleKey) {
+      const profDes = prof && prof.designation ? String(prof.designation).trim() : "";
+      const empDes = empRec && empRec.designation ? String(empRec.designation).trim() : "";
+      const roleTitleMap = { ceo: "Founder & CEO", admin: "Admin", manager: "Manager", hr: "HR Admin", employee: "Employee" };
+      const cleanProf = profDes && !/^(staff|employee)$/i.test(profDes) ? profDes : "";
+      const cleanEmp = empDes && !/^(staff|employee)$/i.test(empDes) ? empDes : "";
+      if (cleanProf) return cleanProf;
+      if (cleanEmp) return cleanEmp;
+      if (fallbackRoleKey && fallbackRoleKey !== "employee" && roleTitleMap[fallbackRoleKey]) {
+        return roleTitleMap[fallbackRoleKey];
+      }
+      return profDes || empDes || roleTitleMap[fallbackRoleKey] || "Employee";
     }
+
+    function syncEmployeeShellIdentity() {
+      if (typeof HynaDB === "undefined") return;
+      const actor = HynaDB.resolveCurrentUser();
+      const db = HynaDB.load();
+      const empRec = (db.employees || []).find(e =>
+        e.id === actor.id ||
+        (actor.email && e.email && e.email.toLowerCase() === actor.email.toLowerCase()) ||
+        (actor.name && e.name && e.name.toLowerCase() === actor.name.toLowerCase())
+      ) || null;
+      const prof = empRec ? HynaDB.getEmployeeProfile(db, empRec) : HynaDB.getEmployeeProfile(db, actor);
+      const displayName = (prof && prof.fullName && prof.fullName !== "Team Member")
+        ? prof.fullName
+        : ((empRec && empRec.name) || actor.name || sessionStorage.getItem("hyna_user_name") || "Staff Member");
+      const displayEmail = (prof && prof.email) || (empRec && empRec.email) || actor.email || "employee@hynastudio.com";
+      const displayRole = resolveEmployeeDisplayRole(prof, empRec, actor.role || userRole);
+      const avatarSrc = (prof && prof.photoDataUrl && HynaDB.isSafeImageDataUrl(prof.photoDataUrl))
+        ? prof.photoDataUrl
+        : "/office/assets/hyna_logo.jpg";
+
+      const tbN = document.getElementById("tb-user-name");
+      const tbE = document.getElementById("tb-user-email");
+      const tbAv = document.getElementById("tb-user-av");
+      const sfAv = document.getElementById("sf-user-av");
+      const sideNmEl = document.querySelector(".side-footer .nm");
+      if (tbN) tbN.textContent = displayName;
+      if (tbE) tbE.textContent = displayEmail;
+      if (tbAv) tbAv.src = avatarSrc;
+      if (sfAv) sfAv.src = avatarSrc;
+      if (sideNmEl) {
+        sideNmEl.innerHTML = `${esc(displayName)} <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">${esc(displayRole)}</small>`;
+      }
+    }
+
+    /* Initialize Application */
+    syncEmployeeShellIdentity();
     renderEmployees();
 
     if (typeof HynaSupabase !== "undefined") {
@@ -8856,6 +8904,7 @@ Chief Executive Officer | HynaStudio`;
         onHydrated: () => {
           if (typeof syncEFromDB === "function") syncEFromDB();
           if (typeof renderEmployees === "function") renderEmployees();
+          syncEmployeeShellIdentity();
           const activeBtn = document.querySelector(".nav.on");
           const curTab = (activeBtn && activeBtn.dataset && activeBtn.dataset.k) ? activeBtn.dataset.k : "dashboard";
           if (typeof go === "function") go(curTab, curTab);
