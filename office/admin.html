@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>HynaStudio – Admin Console</title>
+  <title>Office Portal</title>
   <script>
     (function () {
       try {
@@ -31,7 +31,6 @@
   <style id="hyna-critical-css">
     html,
     body {
-      background: #ebf0f9;
       background: #ffffff;
     }
 
@@ -109,7 +108,6 @@
     html.hyna-entering .app {
       position: relative;
       z-index: 1;
-      background: linear-gradient(145deg, #f2f6fe 0%, #e8eef8 100%);
       background: #ffffff;
     }
   </style>
@@ -120,8 +118,6 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #ebf0f9;
-      --card-bg: #f1f5fc;
       --bg: #ffffff;
       --card-bg: #ffffff;
       --tx: #0f1230;
@@ -131,12 +127,6 @@
       --ok: #10b26c;
       --wr: #f59e0b;
       --er: #ef2b2b;
-      --border: rgba(255, 255, 255, 0.85);
-      --sh1: rgba(174, 190, 218, 0.45);
-      --sh2: rgba(255, 255, 255, 0.94);
-      --o: -7px -7px 16px rgba(255, 255, 255, 0.94), 8px 8px 18px rgba(174, 190, 218, 0.45);
-      --os: -4px -4px 10px rgba(255, 255, 255, 0.92), 5px 5px 12px rgba(174, 190, 218, 0.38);
-      --i: inset 4px 4px 9px rgba(174, 190, 218, 0.44), inset -4px -4px 9px rgba(255, 255, 255, 0.92);
       --border: #eaedf5;
       --sh1: rgba(30, 40, 90, 0.08);
       --sh2: rgba(255, 255, 255, 0.96);
@@ -179,9 +169,9 @@
       flex-shrink: 0;
       height: calc(100vh - 36px);
       border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
       box-shadow: var(--o);
-      background: linear-gradient(155deg, #f9fbff 0%, #eff5ff 100%);
+      background: var(--card-bg);
       display: flex;
       flex-direction: column;
       padding: 20px 14px 16px;
@@ -325,6 +315,14 @@
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .side-footer .nm {
+      color: #000000;
+    }
+
+    .side-footer .nm small {
+      color: #000000 !important;
     }
 
     .logout-btn {
@@ -729,10 +727,10 @@
 
     .card {
       border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
       box-shadow: var(--o);
       padding: 20px;
-      background: linear-gradient(145deg, #f8fbff 0%, #eff5ff 100%);
+      background: var(--card-bg);
     }
 
     .grid {
@@ -3929,7 +3927,7 @@
     .ceo-hero-name {
       font-size: 24px;
       font-weight: 800;
-      color: var(--tx);
+      color: #000000;
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
@@ -3937,7 +3935,7 @@
     .ceo-hero-sub {
       font-size: 14px;
       font-weight: 600;
-      color: #334155;
+      color: #000000;
       margin-top: 3px;
     }
 
@@ -4476,196 +4474,6 @@
       padding: 8px 12px;
     }
 
-    /* ============================================================
-       Cohesive Soft Ice-Blue Neumorphism Theme Layer
-       ============================================================ */
-    html,
-    body,
-    .app {
-      background: radial-gradient(circle at 14% 12%, #f7faff 0%, rgba(247, 250, 255, 0) 48%),
-        radial-gradient(circle at 88% 86%, #e4ebf7 0%, rgba(228, 235, 247, 0) 52%),
-        linear-gradient(145deg, #f2f6fe 0%, #e8eef8 100%) !important;
-    }
-
-    .side {
-      background: linear-gradient(155deg, #f5f9ff 0%, #eaeff9 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.9) !important;
-      border-radius: 26px !important;
-      box-shadow: -8px -8px 20px rgba(255, 255, 255, 0.94), 10px 10px 24px rgba(174, 190, 218, 0.46) !important;
-    }
-
-    .brand-frame {
-      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.92), 4px 4px 12px rgba(15, 23, 42, 0.16) !important;
-    }
-
-    .nav {
-      border-radius: 14px !important;
-      transition: all 0.22s cubic-bezier(.16, 1, .3, 1) !important;
-    }
-
-    .nav:hover {
-      background: rgba(255, 255, 255, 0.65) !important;
-      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(174, 190, 218, 0.3) !important;
-    }
-
-    .nav.on {
-      background: linear-gradient(145deg, #e5eeff 0%, #d8e5fe 100%) !important;
-      border-color: rgba(255, 255, 255, 0.85) !important;
-      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.9), 4px 4px 10px rgba(164, 182, 216, 0.42), inset 1px 1px 2px rgba(255, 255, 255, 0.78) !important;
-      color: #2f5bff !important;
-    }
-
-    .top-bar {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 4px 4px 6px !important;
-      min-height: 54px !important;
-    }
-
-    .tb-search-wrap {
-      background: linear-gradient(145deg, #f6f9ff 0%, #edf2fa 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.9) !important;
-      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.92), 5px 5px 12px rgba(174, 190, 218, 0.38) !important;
-    }
-
-    .tb-search-wrap:focus-within {
-      background: #f5f8ff !important;
-      box-shadow: inset 3px 3px 7px rgba(174, 190, 218, 0.36), inset -3px -3px 7px rgba(255, 255, 255, 0.92), 0 0 0 2px rgba(47, 91, 255, 0.16) !important;
-    }
-
-    .tb-icon-btn,
-    .logout-btn,
-    .badge,
-    .av,
-    .tb-profile {
-      background: linear-gradient(145deg, #f6f9ff 0%, #eaeff8 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.9) !important;
-      box-shadow: -4px -4px 9px rgba(255, 255, 255, 0.92), 4px 4px 10px rgba(174, 190, 218, 0.42) !important;
-    }
-
-    .tb-icon-btn:hover,
-    .logout-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: -5px -5px 12px rgba(255, 255, 255, 0.96), 6px 6px 14px rgba(174, 190, 218, 0.5) !important;
-    }
-
-    .tb-icon-btn:active,
-    .logout-btn:active {
-      transform: translateY(0) scale(0.97);
-      box-shadow: inset 3px 3px 6px rgba(174, 190, 218, 0.45), inset -3px -3px 6px rgba(255, 255, 255, 0.92) !important;
-    }
-
-    /* Raised Neumorphic Surface Cards Across Dashboard & All Modules */
-    .card,
-    #v-dashboard .adm-card,
-    .tasks-proj-card,
-    .ws-topbar,
-    .ws-kpi-card,
-    .ws-alloc-panel,
-    .ws-docs-sidebar,
-    .ws-docs-preview,
-    .adm-meet-canvas,
-    .adm-msg-shell,
-    .pt-card,
-    .pt-table-wrap,
-    .ceod-card {
-      background: linear-gradient(145deg, #f6f9ff 0%, #edf2fa 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.88) !important;
-      box-shadow: -7px -7px 16px rgba(255, 255, 255, 0.94), 8px 8px 18px rgba(174, 190, 218, 0.46) !important;
-      border-radius: 24px !important;
-    }
-
-    #v-dashboard .adm-stat:hover,
-    .tasks-proj-card:hover {
-      transform: translateY(-2px);
-      box-shadow: -9px -9px 20px rgba(255, 255, 255, 0.96), 11px 11px 24px rgba(170, 187, 216, 0.54) !important;
-    }
-
-    #v-dashboard .adm-stat .ico {
-      border: 1px solid rgba(255, 255, 255, 0.85) !important;
-      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.9), 4px 4px 10px rgba(174, 190, 218, 0.36) !important;
-    }
-
-    /* Embossed Inset Bars, Project Overview Rows, List Rows & Form Fields */
-    #v-dashboard .adm-proj-row,
-    .row,
-    .ws-alloc-item,
-    .ws-docs-item,
-    .adm-meet-item,
-    .tasks-proj-foot {
-      background: linear-gradient(145deg, #f3f7fe 0%, #eaeff8 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.85) !important;
-      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.86), 4px 4px 10px rgba(174, 190, 218, 0.34) !important;
-    }
-
-    #v-dashboard .adm-proj-row {
-      background: #eaf0fa !important;
-      box-shadow: inset 3px 3px 7px rgba(174, 190, 218, 0.42), inset -3px -3px 7px rgba(255, 255, 255, 0.92) !important;
-      border: 1px solid rgba(255, 255, 255, 0.72) !important;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    #v-dashboard .adm-proj-row:hover {
-      transform: translateY(-1px);
-    }
-
-    #v-dashboard .adm-pill {
-      border: 1px solid rgba(255, 255, 255, 0.82) !important;
-      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.88), 5px 5px 12px rgba(174, 190, 218, 0.36), inset 1px 1px 2px rgba(255, 255, 255, 0.65) !important;
-      border-radius: 20px !important;
-    }
-
-    .search:not(.tb-search-wrap .search),
-    .ws-alloc-grid,
-    .adm-part-picker,
-    .adm-msg-inputbar,
-    .adm-meet-tabs,
-    .ws-alloc-seg {
-      background: #e9eff9 !important;
-      border: 1px solid rgba(255, 255, 255, 0.78) !important;
-      box-shadow: inset 3px 3px 7px rgba(174, 190, 218, 0.42), inset -3px -3px 7px rgba(255, 255, 255, 0.92) !important;
-    }
-
-    .search:not(.tb-search-wrap .search):focus {
-      background: #f2f6fe !important;
-      box-shadow: inset 3px 3px 7px rgba(174, 190, 218, 0.42), inset -3px -3px 7px rgba(255, 255, 255, 0.92), 0 0 0 2px rgba(47, 91, 255, 0.18) !important;
-    }
-
-    .pill,
-    .ws-tab-btn,
-    .adm-meet-tabs button.active,
-    .ws-alloc-seg button.active {
-      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.9), 3px 3px 8px rgba(174, 190, 218, 0.38) !important;
-    }
-
-    .pill:not(.p):not(.ok):not(.wr):not(.er):not(.on) {
-      background: linear-gradient(145deg, #f6f9ff 0%, #eaeff8 100%) !important;
-      border-color: rgba(255, 255, 255, 0.88) !important;
-    }
-
-    .pill:active {
-      box-shadow: inset 2px 2px 5px rgba(174, 190, 218, 0.45), inset -2px -2px 5px rgba(255, 255, 255, 0.9) !important;
-    }
-
-    .adm-msg-side {
-      background: linear-gradient(160deg, #f4f8ff 0%, #e9eff9 100%) !important;
-      border-right: 1px solid rgba(255, 255, 255, 0.85) !important;
-    }
-
-    .adm-msg-main,
-    .adm-msg-composer {
-      background: transparent !important;
-    }
-
-    .modal-card,
-    .np-modal,
-    .adm-meet-modal-card {
-      background: linear-gradient(155deg, #f6f9ff 0%, #ecf1fa 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.92) !important;
-      box-shadow: 0 24px 60px rgba(30, 41, 75, 0.2), -6px -6px 16px rgba(255, 255, 255, 0.7) !important;
-    }
-
     /* Employee Leave Monitoring & Sidebar Badge */
     .nav-count-badge {
       margin-left: auto;
@@ -4702,11 +4510,9 @@
 
     .lv-select {
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      background: #e9eff9;
-      box-shadow: inset 3px 3px 7px rgba(174, 190, 218, 0.42), inset -3px -3px 7px rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border);
-      background: #f8faff;
+      background: #ffffff;
+      box-shadow: var(--os);
       color: var(--tx);
       padding: 9px 14px;
       font: inherit;
@@ -4718,9 +4524,8 @@
     }
 
     .lv-select:focus {
-      box-shadow: inset 3px 3px 7px rgba(174, 190, 218, 0.42), inset -3px -3px 7px rgba(255, 255, 255, 0.92), 0 0 0 2px rgba(47, 91, 255, 0.18);
       border-color: var(--ac);
-      box-shadow: 0 0 0 3px rgba(47, 91, 255, 0.12);
+      box-shadow: 0 0 0 3px var(--ac-glow);
     }
 
     .lv-active-strip {
@@ -4744,18 +4549,15 @@
       gap: 7px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: linear-gradient(145deg, #fff8ed 0%, #fef0d6 100%);
       background: #fff8ed;
       border: 1px solid rgba(245, 158, 11, 0.28);
       color: #92400e;
       font-size: 12px;
       font-weight: 600;
-      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(174, 190, 218, 0.25);
     }
 
     .lv-away-chip.upcoming {
-      background: linear-gradient(145deg, #f0f5ff 0%, #e4ecff 100%);
-      background: #f0f5ff;
+      background: #eef4ff;
       border-color: rgba(47, 91, 255, 0.22);
       color: #1e40af;
     }
@@ -4764,9 +4566,7 @@
       width: 112px;
       height: 7px;
       border-radius: 999px;
-      background: #e6edf8;
-      box-shadow: inset 2px 2px 4px rgba(174, 190, 218, 0.48), inset -2px -2px 4px rgba(255, 255, 255, 0.9);
-      background: #e2e8f0;
+      background: #edf1f8;
       overflow: hidden;
       margin-top: 5px;
     }
@@ -4775,6 +4575,597 @@
       height: 100%;
       border-radius: inherit;
       transition: width 0.25s ease;
+    }
+
+    /* ============================================================
+       Employee IDE Integration (Dark Navy + Cyan Glassmorphism)
+       ============================================================ */
+    #v-ide {
+      background: var(--bg, #ffffff);
+      border-radius: 24px;
+      padding: 6px 2px 24px;
+      color: var(--tx, #0f1230);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #v-ide h1,
+    #v-ide h2,
+    #v-ide h3 {
+      color: var(--tx, #0f1230);
+    }
+
+    #v-ide .ide-sub {
+      color: var(--mu, #5b6275);
+      font-size: 13px;
+    }
+
+    .ide-glass-card {
+      background: var(--card-bg, #ffffff);
+      border: 1px solid var(--border, #eaedf5);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--o, 0 4px 18px rgba(30, 40, 90, 0.08));
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .ide-glass-card:hover {
+      border-color: #d6e2f7;
+    }
+
+    .ide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .ide-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ide-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .ide-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 6px rgba(22, 163, 74, 0.45);
+      animation: idePulse 1.8s infinite;
+    }
+
+    @keyframes idePulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(1.25);
+      }
+    }
+
+    .ide-privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #eef4ff;
+      border: 1px solid #c7d9fc;
+      color: #2f5bff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .ide-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #dce4f2;
+      background: #ffffff;
+      color: #1e293b;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .ide-btn:hover {
+      border-color: #93b4ff;
+      background: #f5f8ff;
+      color: #1d4ed8;
+    }
+
+    .ide-btn.cyan {
+      background: #eef4ff;
+      border-color: #bfd4ff;
+      color: #2f5bff;
+    }
+
+    .ide-btn.cyan:hover {
+      background: #e0ebff;
+      border-color: #2f5bff;
+    }
+
+    .ide-btn.on {
+      background: #2f5bff;
+      color: #ffffff;
+      border-color: #2f5bff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(47, 91, 255, 0.22);
+    }
+
+    .ide-btn.ok {
+      border-color: #86efac;
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .ide-btn.wr {
+      border-color: #fcd34d;
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .ide-btn.er {
+      border-color: #fca5a5;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .ide-filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f8fbff;
+      border: 1px solid var(--border, #eaedf5);
+    }
+
+    .ide-inp,
+    .ide-sel {
+      background: #ffffff;
+      border: 1px solid #d7e1f1;
+      color: #0f1230;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .ide-inp:focus,
+    .ide-sel:focus {
+      border-color: #2f5bff;
+      box-shadow: 0 0 0 3px rgba(47, 91, 255, 0.14);
+    }
+
+    .ide-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ide-kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border, #eaedf5);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--os, 0 2px 10px rgba(30, 40, 90, 0.06));
+    }
+
+    .ide-kpi-card small {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mu, #5b6275);
+    }
+
+    .ide-kpi-card b {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--tx, #0f1230);
+      line-height: 1.2;
+    }
+
+    .ide-kpi-card span {
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .ide-kpi-card.cyan b {
+      color: #2f5bff;
+    }
+
+    .ide-kpi-card.ok b {
+      color: #059669;
+    }
+
+    .ide-kpi-card.wr b {
+      color: #d97706;
+    }
+
+    .ide-kpi-card.mu b {
+      color: #475569;
+    }
+
+    .ide-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ide-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ide-status-pill.online {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .ide-status-pill.online .ide-status-dot {
+      background: #16a34a;
+      box-shadow: 0 0 6px rgba(22, 163, 74, 0.4);
+    }
+
+    .ide-status-pill.idle {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .ide-status-pill.idle .ide-status-dot {
+      background: #d97706;
+      box-shadow: 0 0 6px rgba(217, 119, 6, 0.35);
+    }
+
+    .ide-status-pill.offline {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+
+    .ide-status-pill.offline .ide-status-dot {
+      background: #dc2626;
+    }
+
+    .ide-status-pill.disconnected {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .ide-status-pill.disconnected .ide-status-dot {
+      background: #64748b;
+    }
+
+    .ide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #eef4ff;
+      border: 1px solid #c7d9fc;
+      color: #2f5bff;
+      white-space: nowrap;
+    }
+
+    .ide-table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .ide-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      min-width: 1180px;
+    }
+
+    .ide-table th {
+      color: #64748b;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      white-space: nowrap;
+    }
+
+    .ide-table td {
+      background: #f8fbff;
+      color: #0f1230;
+      border-top: 1px solid #e2ecfb;
+      border-bottom: 1px solid #e2ecfb;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      box-shadow: none;
+    }
+
+    .ide-table td:first-child {
+      border-left: 1px solid #e2ecfb;
+      border-radius: 12px 0 0 12px;
+    }
+
+    .ide-table td:last-child {
+      border-right: 1px solid #e2ecfb;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .ide-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .ide-ops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .ide-timeline-item {
+      display: flex;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #f8fbff;
+      border: 1px solid #e2ecfb;
+      margin-bottom: 8px;
+      align-items: flex-start;
+    }
+
+    .ide-row-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #f8fbff;
+      border: 1px solid #e2ecfb;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-card.ide-dark-modal {
+      background: #ffffff !important;
+      color: #0f1230 !important;
+      border: 1px solid var(--border, #eaedf5) !important;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.16) !important;
+      max-width: 920px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.ide-dark-modal .ide-sub,
+    .modal-card.ide-dark-modal .sub,
+    .modal-card.ide-dark-modal label {
+      color: #5b6275 !important;
+    }
+
+    .modal-card.ide-dark-modal input,
+    .modal-card.ide-dark-modal select,
+    .modal-card.ide-dark-modal textarea {
+      background: #ffffff !important;
+      color: #0f1230 !important;
+      border: 1px solid #d7e1f1 !important;
+    }
+
+    .ide-empty-box {
+      padding: 28px 18px;
+      text-align: center;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      color: #5b6275;
+      font-size: 13px;
+    }
+
+    .ide-empty-box b {
+      display: block;
+      color: #0f1230;
+      font-size: 14.5px;
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 900px) {
+      #v-ide {
+        padding: 4px 0 18px;
+      }
+
+      .ide-charts-grid,
+      .ide-ops-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* White-Theme Team Directory Cards & Modal */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .team-card {
+      background: linear-gradient(180deg, #f3f6fc 0%, #ffffff 100%);
+      border: 1px solid #dbe4f5;
+      border-radius: 26px;
+      padding: 10px;
+      box-shadow: 0 14px 30px -10px rgba(15, 18, 48, 0.08), 0 4px 10px rgba(15, 18, 48, 0.04);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .team-card:hover {
+      transform: translateY(-2px);
+      border-color: #c7d5f0;
+      box-shadow: 0 20px 36px -10px rgba(15, 18, 48, 0.12), 0 6px 14px rgba(15, 18, 48, 0.06);
+    }
+
+    .team-card-top {
+      background: #ffffff;
+      border: 1px solid #e6ecf8;
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 6px rgba(15, 18, 48, 0.03);
+    }
+
+    .team-avatar-sq {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #e2e8f5;
+    }
+
+    .team-avatar-sq img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .team-card-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f1230;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-card-role {
+      color: #5b6275;
+      font-size: 12.5px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-card-xp {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f1230;
+    }
+
+    .team-card-xp span.team-xp-muted {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .team-verified {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f472b6;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .team-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 6px 2px;
+      flex-wrap: wrap;
+    }
+
+    .team-skill-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #dce4f4;
+      color: #3b4259;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .team-view-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: transparent;
+      border: 0;
+      color: #4f46e5;
+      font-size: 12px;
+      font-weight: 800;
     }
   </style>
 </head>
@@ -4811,8 +5202,8 @@
         <div class="av" style="width:34px;height:34px"><img id="sf-user-av" src="/office/assets/hyna_logo.jpg"
             alt="HynaStudio"></div>
         <div class="nm" style="font-size:12px;flex:1">
-          HynaStudio
-          <small id="side-role-label" style="font-size:10px;color:var(--ac);font-weight:700">Enterprise Core</small>
+          Vignesh V L
+          <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">Founder &amp; CEO</small>
         </div>
         <button class="logout-btn" onclick="window.location.href='/office'" title="Logout">⏻</button>
       </div>
@@ -5234,6 +5625,9 @@
           </div>
         </section>
 
+        <!-- SECTION: Employee IDE Integration & Monitoring -->
+        <section id="v-ide" class="hide"></section>
+
         <!-- SECTION: Dynamic Admin Modules -->
         <section id="v-other" class="hide">
           <div id="admin-module-root">
@@ -5323,13 +5717,15 @@
           ["files", "", "Files"],
           ["meeting", "", "Meeting"],
           ["message", "", "Message"],
-          ["leaves", "", "Leave"]
+          ["leaves", "", "Leave"],
+          ["ide", "", "IDE Integration"]
         ]
       },
       {
         label: 'STAFF MANAGEMENT',
         items: [
           ["employees", "", "Employees"],
+          ["team", "", "Team"],
           ["attendance", "", "Attendance"],
           ["department", "", "Department"],
           ["payroll", "", "Payroll"],
@@ -5348,15 +5744,16 @@
 
     const nav = adminNavSections.flatMap(s => s.items);
 
-    // Update badge text and footer role label
+    // Update badge text and footer role label (only show actual role)
     const badgeEl = document.querySelector('.badge');
-    if (badgeEl) badgeEl.innerHTML = '‹ ' + (roleBadgeMap[userRole] || 'ADMIN');
+    if (badgeEl && badgeEl.id !== 'dash-mode-badge') badgeEl.innerHTML = '‹ ' + (roleBadgeMap[userRole] || 'ADMIN');
+    const initialRoleLabel = userRole === 'admin' ? 'Admin' : 'Founder & CEO';
     const sideRoleEl = document.getElementById('side-role-label');
-    if (sideRoleEl) sideRoleEl.textContent = 'Office of the CEO';
+    if (sideRoleEl) sideRoleEl.textContent = initialRoleLabel;
     const sideNmEl = document.querySelector('.side-footer .nm');
     if (sideNmEl) {
-      const adminLabel = sessionStorage.getItem('hyna_user_name') || 'Vignesh';
-      sideNmEl.innerHTML = `${esc(adminLabel)} <small id="side-role-label" style="font-size:10px;color:var(--ac);font-weight:700">Admin Console</small>`;
+      const adminLabel = sessionStorage.getItem('hyna_user_name') || 'Vignesh V L';
+      sideNmEl.innerHTML = `${esc(adminLabel)} <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">${esc(initialRoleLabel)}</small>`;
     }
     const tbUserNameEl = document.getElementById('tb-user-name');
     const tbUserEmailEl = document.getElementById('tb-user-email');
@@ -5480,6 +5877,7 @@
               parsed.attendance = parsed.attendance || [];
               parsed.shift_policy = parsed.shift_policy || "09:00 AM";
               parsed.leave_requests = parsed.leave_requests || [];
+              parsed.employee_profiles = (parsed.employee_profiles && typeof parsed.employee_profiles === "object") ? parsed.employee_profiles : {};
               if (!parsed.seed_purged_v5) {
                 const dummyEmpIds = new Set([
                   "emp_abishake", "emp_deepshika", "emp_algin", "emp_muneer",
@@ -5550,6 +5948,25 @@
           leave_requests: [],
           ceo_profile: this.getDefaultCeoProfile(),
           company_settings: this.getDefaultCompanySettings(),
+          ide_connections: [],
+          ide_devices: [],
+          ide_heartbeats: [],
+          ide_working_sessions: [],
+          ide_activity_events: [],
+          ide_project_task_associations: [],
+          ide_working_hour_summaries: [],
+          ide_time_corrections: [],
+          ide_settings: {
+            id: "default",
+            idle_timeout_seconds: 300,
+            offline_timeout_seconds: 600,
+            daily_target_hours: 8,
+            weekly_target_hours: 40,
+            monthly_target_hours: 160,
+            timezone: "Asia/Kolkata",
+            strict_privacy_mode: true
+          },
+          ide_audit_logs: [],
           seed_purged_v5: true,
           seed_purged_v6: true
         };
@@ -5643,6 +6060,29 @@
 
         if (!db.company_settings || typeof db.company_settings !== "object") {
           db.company_settings = this.getDefaultCompanySettings();
+          changed = true;
+        }
+
+        if (!Array.isArray(db.ide_connections)) { db.ide_connections = []; changed = true; }
+        if (!Array.isArray(db.ide_devices)) { db.ide_devices = []; changed = true; }
+        if (!Array.isArray(db.ide_heartbeats)) { db.ide_heartbeats = []; changed = true; }
+        if (!Array.isArray(db.ide_working_sessions)) { db.ide_working_sessions = []; changed = true; }
+        if (!Array.isArray(db.ide_activity_events)) { db.ide_activity_events = []; changed = true; }
+        if (!Array.isArray(db.ide_project_task_associations)) { db.ide_project_task_associations = []; changed = true; }
+        if (!Array.isArray(db.ide_working_hour_summaries)) { db.ide_working_hour_summaries = []; changed = true; }
+        if (!Array.isArray(db.ide_time_corrections)) { db.ide_time_corrections = []; changed = true; }
+        if (!Array.isArray(db.ide_audit_logs)) { db.ide_audit_logs = []; changed = true; }
+        if (!db.ide_settings || typeof db.ide_settings !== "object") {
+          db.ide_settings = {
+            id: "default",
+            idle_timeout_seconds: 300,
+            offline_timeout_seconds: 600,
+            daily_target_hours: 8,
+            weekly_target_hours: 40,
+            monthly_target_hours: 160,
+            timezone: "Asia/Kolkata",
+            strict_privacy_mode: true
+          };
           changed = true;
         }
 
@@ -6728,6 +7168,35 @@
         return JSON.parse(JSON.stringify(db.ceo_profile || this.getDefaultCeoProfile()));
       },
 
+      getEmployeeProfile(db, emp) {
+        const store = (db && db.employee_profiles && typeof db.employee_profiles === "object") ? db.employee_profiles : {};
+        const eId = (emp && emp.id) || "";
+        const eMail = (emp && emp.email ? String(emp.email).trim().toLowerCase() : "");
+        const saved = store[eId] || (eMail ? store[eMail] : null) || {};
+        return Object.assign({
+          employeeId: eId,
+          fullName: (emp && emp.name) || "Team Member",
+          designation: (emp && emp.designation) || "Employee",
+          department: (emp && emp.department) || "Engineering",
+          email: (emp && emp.email) || "",
+          phone: "",
+          location: "",
+          bio: "",
+          photoDataUrl: "",
+          institution: "",
+          degree: "",
+          batchYear: "",
+          academicStatus: "",
+          skills: "",
+          experience: "",
+          certifications: "",
+          linkedin: "",
+          github: "",
+          portfolio: "",
+          updatedAt: ""
+        }, saved);
+      },
+
       validateCeoProfile(input) {
         const errors = [];
         const src = input && typeof input === "object" ? input : {};
@@ -7115,6 +7584,1948 @@
       }
     };
 
+    /* ============================================================
+       Hyna Studio – Employee IDE Working Hours Calculation Engine,
+       Privacy Guard & Role-Based Audit Layer
+       ============================================================ */
+    const HynaIdeEngine = {
+      BLOCKED_PRIVACY_FIELDS: [
+        "code", "source_code", "sourcecode", "file_content", "filecontent", "content",
+        "keystrokes", "screenshot", "screenshots", "screen_recording", "clipboard",
+        "terminal", "terminal_commands", "shell_history", "browser_history",
+        "ai_prompt", "ai_prompts", "ai_conversation", "prompts", "chat_messages"
+      ],
+
+      resolveTimeZone(db) {
+        const raw = (db && db.ide_settings && db.ide_settings.timezone) ||
+          (db && db.company_settings && db.company_settings.timezone) || "Asia/Kolkata";
+        const match = String(raw).match(/^([A-Za-z_]+\/[A-Za-z_]+)/);
+        const candidate = match ? match[1] : String(raw).trim();
+        try {
+          new Intl.DateTimeFormat("en-CA", { timeZone: candidate }).format(new Date());
+          return candidate;
+        } catch {
+          return "Asia/Kolkata";
+        }
+      },
+
+      getDateKey(dateInput, tz) {
+        try {
+          const d = dateInput ? new Date(dateInput) : new Date();
+          if (isNaN(d.getTime())) return new Date().toISOString().slice(0, 10);
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: tz || "Asia/Kolkata",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(d);
+        } catch {
+          return new Date().toISOString().slice(0, 10);
+        }
+      },
+
+      shiftDateKey(dateKey, deltaDays) {
+        const parts = String(dateKey || "").split("-").map(Number);
+        if (parts.length !== 3) return dateKey;
+        const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+        dt.setUTCDate(dt.getUTCDate() + deltaDays);
+        return dt.toISOString().slice(0, 10);
+      },
+
+      getRangeBounds(filterKey, tz, customStart, customEnd, nowDate) {
+        const today = this.getDateKey(nowDate || new Date(), tz);
+        const yesterday = this.shiftDateKey(today, -1);
+        const monthStart = today.slice(0, 7) + "-01";
+
+        const [y, m, d] = today.split("-").map(Number);
+        const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+        const mondayOffset = dow === 0 ? -6 : 1 - dow;
+        const weekStart = this.shiftDateKey(today, mondayOffset);
+
+        let start = today;
+        let end = today;
+        if (filterKey === "yesterday") {
+          start = yesterday;
+          end = yesterday;
+        } else if (filterKey === "last7") {
+          start = this.shiftDateKey(today, -6);
+          end = today;
+        } else if (filterKey === "last30") {
+          start = this.shiftDateKey(today, -29);
+          end = today;
+        } else if (filterKey === "thisMonth") {
+          start = monthStart;
+          end = today;
+        } else if (filterKey === "custom") {
+          start = customStart || this.shiftDateKey(today, -6);
+          end = customEnd || today;
+          if (start > end) {
+            const tmp = start;
+            start = end;
+            end = tmp;
+          }
+        }
+        return { today, yesterday, weekStart, monthStart, start, end };
+      },
+
+      formatDuration(totalSeconds) {
+        const s = Math.max(0, Math.round(Number(totalSeconds) || 0));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        if (hrs === 0) return `${mins}m`;
+        return `${hrs}h ${String(mins).padStart(2, "0")}m`;
+      },
+
+      formatHoursDecimal(totalSeconds) {
+        return Number(((Math.max(0, Number(totalSeconds) || 0)) / 3600).toFixed(2));
+      },
+
+      formatShortTime(iso, tz) {
+        if (!iso) return "—";
+        try {
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return "—";
+          return d.toLocaleString("en-IN", {
+            timeZone: tz || "Asia/Kolkata",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch {
+          return String(iso);
+        }
+      },
+
+      sanitizeMetadataPayload(raw) {
+        const clean = {};
+        const blockedFound = [];
+        const allowed = new Set([
+          "id", "employee_id", "employee_email", "employee_name", "api_token",
+          "device_id", "machine_label", "os_name", "extension_version",
+          "ide_name", "activity_state", "project_id", "project_name",
+          "task_id", "task_title", "workspace_name", "git_branch",
+          "client_seq", "recorded_at"
+        ]);
+        Object.keys(raw || {}).forEach(k => {
+          const lk = k.toLowerCase();
+          if (this.BLOCKED_PRIVACY_FIELDS.includes(lk)) {
+            blockedFound.push(k);
+          } else if (allowed.has(lk)) {
+            clean[lk] = raw[k];
+          }
+        });
+        return { clean, blockedFound };
+      },
+
+      logAudit(db, actor, action, targetId, details) {
+        db.ide_audit_logs = db.ide_audit_logs || [];
+        db.ide_audit_logs.unshift({
+          id: uid("ideaud"),
+          actor_email: (actor && actor.email) || "ceo@hynastudio.com",
+          actor_role: (actor && actor.role) || "ceo",
+          action,
+          target_id: targetId || "",
+          details: details || "",
+          created_at: new Date().toISOString()
+        });
+        if (db.ide_audit_logs.length > 250) db.ide_audit_logs.length = 250;
+      },
+
+      getSettings(db) {
+        const s = (db && db.ide_settings) || {};
+        return {
+          id: "default",
+          idle_timeout_seconds: Math.max(30, Number(s.idle_timeout_seconds) || 300),
+          offline_timeout_seconds: Math.max(60, Number(s.offline_timeout_seconds) || 600),
+          daily_target_hours: Number(s.daily_target_hours) || 8,
+          weekly_target_hours: Number(s.weekly_target_hours) || 40,
+          monthly_target_hours: Number(s.monthly_target_hours) || 160,
+          timezone: this.resolveTimeZone(db),
+          strict_privacy_mode: true
+        };
+      },
+
+      resolveConnectionStatus(conn, settings, nowMs) {
+        if (!conn || conn.status === "disconnected") return "disconnected";
+        const hbMs = conn.last_heartbeat_at ? Date.parse(conn.last_heartbeat_at) : 0;
+        if (!hbMs || isNaN(hbMs)) return "offline";
+        const elapsedSec = Math.max(0, (nowMs - hbMs) / 1000);
+        if (elapsedSec > settings.offline_timeout_seconds) return "offline";
+        if (conn.activity_state === "idle" || elapsedSec > settings.idle_timeout_seconds) return "idle";
+        return "online";
+      },
+
+      ingestHeartbeat(rawPayload, actor) {
+        const db = HynaDB.load();
+        const settings = this.getSettings(db);
+        const tz = settings.timezone;
+        const { clean, blockedFound } = this.sanitizeMetadataPayload(rawPayload);
+        if (blockedFound.length) {
+          this.logAudit(db, actor || { email: clean.employee_email || "ide-client", role: "system" }, "PRIVACY_GUARD_STRIPPED", clean.employee_id || "", "Stripped blocked fields: " + blockedFound.join(", "));
+        }
+
+        const emp = (db.employees || []).find(e =>
+          (clean.employee_id && e.id === clean.employee_id) ||
+          (clean.employee_email && (e.email || "").toLowerCase() === String(clean.employee_email).toLowerCase())
+        );
+        const connMatch = (db.ide_connections || []).find(c =>
+          (clean.api_token && c.api_token && c.api_token === clean.api_token) ||
+          (emp && c.employee_id === emp.id && (!clean.device_id || c.device_id === clean.device_id))
+        );
+        if (!emp && !connMatch) {
+          throw new Error("Unregistered employee or IDE pairing token");
+        }
+
+        const empId = emp ? emp.id : connMatch.employee_id;
+        const empName = emp ? emp.name : connMatch.employee_name;
+        const empEmail = emp ? emp.email : connMatch.employee_email;
+        const empDesig = emp ? (emp.designation || "Developer") : (connMatch.employee_designation || "Developer");
+        const deviceId = String(clean.device_id || (connMatch && connMatch.device_id) || ("dev_" + empId));
+        const ideName = clean.ide_name || (connMatch && connMatch.ide_name) || "VS Code";
+        const recordedIso = clean.recorded_at || new Date().toISOString();
+        const recordedMs = Date.parse(recordedIso) || Date.now();
+        const clientSeq = Number(clean.client_seq) || 0;
+        const state = ["active", "idle", "disconnected"].includes(clean.activity_state) ? clean.activity_state : "active";
+
+        // Deduplicate heartbeat
+        db.ide_heartbeats = db.ide_heartbeats || [];
+        const isDuplicate = db.ide_heartbeats.some(h =>
+          h.device_id === deviceId &&
+          ((clientSeq && Number(h.client_seq) === clientSeq && h.recorded_at === recordedIso) || h.recorded_at === recordedIso)
+        );
+        if (isDuplicate) {
+          return { duplicate: true };
+        }
+
+        // Upsert device registration
+        db.ide_devices = db.ide_devices || [];
+        let dev = db.ide_devices.find(d => d.device_identifier === deviceId && d.employee_id === empId);
+        if (dev && dev.is_revoked) {
+          throw new Error("IDE device access has been revoked by Administrator");
+        }
+        if (!dev) {
+          dev = {
+            id: uid("idev"),
+            employee_id: empId,
+            device_identifier: deviceId,
+            device_label: clean.machine_label || `${ideName} Workstation`,
+            ide_name: ideName,
+            os_platform: clean.os_name || "Desktop",
+            extension_version: clean.extension_version || "1.0.0",
+            is_revoked: false,
+            first_seen_at: recordedIso,
+            last_seen_at: recordedIso
+          };
+          db.ide_devices.unshift(dev);
+        } else {
+          dev.last_seen_at = recordedIso;
+          dev.ide_name = ideName;
+          if (clean.machine_label) dev.device_label = clean.machine_label;
+          if (clean.extension_version) dev.extension_version = clean.extension_version;
+        }
+
+        // Resolve project & task association
+        let proj = (db.projects || []).find(p =>
+          (clean.project_id && p.id === clean.project_id) ||
+          (clean.project_name && (p.name || "").toLowerCase() === String(clean.project_name).toLowerCase())
+        );
+        const projId = proj ? proj.id : (clean.project_id || null);
+        const projName = proj ? proj.name : (clean.project_name || clean.workspace_name || "Unassigned Workspace");
+        const taskTitle = clean.task_title || "Active Development";
+
+        // Upsert connection record
+        db.ide_connections = db.ide_connections || [];
+        let conn = connMatch || db.ide_connections.find(c => c.employee_id === empId);
+        const prevProj = conn ? conn.current_project_name : "";
+        const prevTask = conn ? conn.current_task_title : "";
+        const wasDisconnected = !conn || conn.status === "disconnected";
+
+        if (!conn) {
+          conn = {
+            id: uid("iconn"),
+            employee_id: empId,
+            employee_name: empName,
+            employee_email: empEmail,
+            employee_designation: empDesig,
+            api_token: clean.api_token || ("hyna_ide_" + Math.random().toString(36).slice(2, 12)),
+            ide_name: ideName,
+            device_id: deviceId,
+            machine_label: clean.machine_label || dev.device_label,
+            os_name: clean.os_name || dev.os_platform,
+            status: state === "disconnected" ? "disconnected" : (state === "idle" ? "idle" : "online"),
+            activity_state: state,
+            current_project_id: projId,
+            current_project_name: projName,
+            current_task_id: clean.task_id || null,
+            current_task_title: taskTitle,
+            workspace_name: clean.workspace_name || projName,
+            git_branch: clean.git_branch || "",
+            first_connected_at: recordedIso,
+            last_connected_at: recordedIso,
+            last_heartbeat_at: recordedIso,
+            last_active_at: state === "active" ? recordedIso : null,
+            disconnected_at: state === "disconnected" ? recordedIso : null,
+            metadata_only_consent: true,
+            updated_at: recordedIso
+          };
+          db.ide_connections.unshift(conn);
+        } else {
+          conn.employee_name = empName;
+          conn.employee_email = empEmail;
+          conn.employee_designation = empDesig;
+          conn.ide_name = ideName;
+          conn.device_id = deviceId;
+          if (!conn.first_connected_at) conn.first_connected_at = recordedIso;
+          if (wasDisconnected && state !== "disconnected") conn.last_connected_at = recordedIso;
+          conn.status = state === "disconnected" ? "disconnected" : (state === "idle" ? "idle" : "online");
+          conn.activity_state = state;
+          conn.current_project_id = projId;
+          conn.current_project_name = projName;
+          conn.current_task_id = clean.task_id || conn.current_task_id || null;
+          conn.current_task_title = taskTitle;
+          conn.workspace_name = clean.workspace_name || conn.workspace_name || "";
+          conn.git_branch = clean.git_branch || conn.git_branch || "";
+          conn.last_heartbeat_at = recordedIso;
+          if (state === "active") conn.last_active_at = recordedIso;
+          if (state === "disconnected") conn.disconnected_at = recordedIso;
+          conn.updated_at = recordedIso;
+        }
+
+        // Store deduplicated heartbeat
+        const hbRec = {
+          id: uid("ihb"),
+          connection_id: conn.id,
+          employee_id: empId,
+          device_id: deviceId,
+          ide_name: ideName,
+          activity_state: state,
+          project_id: projId,
+          project_name: projName,
+          task_id: clean.task_id || null,
+          task_title: taskTitle,
+          workspace_name: conn.workspace_name,
+          git_branch: conn.git_branch,
+          client_seq: clientSeq,
+          recorded_at: recordedIso
+        };
+        db.ide_heartbeats.unshift(hbRec);
+        if (db.ide_heartbeats.length > 400) db.ide_heartbeats.length = 400;
+
+        // Session Engine (anti-overlap, idle pause, restart/network gap handling)
+        db.ide_working_sessions = db.ide_working_sessions || [];
+        db.ide_activity_events = db.ide_activity_events || [];
+
+        const pushEvent = (eventType, details) => {
+          db.ide_activity_events.unshift({
+            id: uid("iev"),
+            employee_id: empId,
+            employee_name: empName,
+            connection_id: conn.id,
+            device_id: deviceId,
+            event_type: eventType,
+            ide_name: ideName,
+            project_name: projName,
+            task_title: taskTitle,
+            details,
+            metadata: { workspace_name: conn.workspace_name, git_branch: conn.git_branch },
+            occurred_at: recordedIso
+          });
+          if (db.ide_activity_events.length > 400) db.ide_activity_events.length = 400;
+        };
+
+        if (wasDisconnected && state !== "disconnected") {
+          pushEvent("ide_connected", `Connected ${ideName} on ${conn.workspace_name || "workspace"}`);
+        }
+
+        let openSess = db.ide_working_sessions.find(s =>
+          s.employee_id === empId && (s.status === "active" || s.status === "idle")
+        );
+
+        if (openSess) {
+          const prevMs = Date.parse(openSess.last_heartbeat_at || openSess.started_at);
+          const gapSec = Math.round((recordedMs - prevMs) / 1000);
+          if (gapSec < 0) {
+            return { ignoredOutOfOrder: true };
+          }
+          if (gapSec > settings.offline_timeout_seconds || openSess.device_id !== deviceId) {
+            openSess.ended_at = openSess.last_heartbeat_at;
+            openSess.status = "closed";
+            openSess.close_reason = openSess.device_id !== deviceId ? "device_switched" : "network_or_app_gap";
+            openSess = null;
+          } else {
+            const boundedGap = Math.min(gapSec, settings.offline_timeout_seconds);
+            openSess.connection_seconds = (Number(openSess.connection_seconds) || 0) + boundedGap;
+            const prevState = openSess.status;
+            if (state === "active") {
+              if (prevState === "active" && boundedGap <= settings.idle_timeout_seconds) {
+                openSess.active_seconds = (Number(openSess.active_seconds) || 0) + boundedGap;
+              } else {
+                openSess.idle_seconds = (Number(openSess.idle_seconds) || 0) + boundedGap;
+              }
+              if (prevState === "idle") {
+                pushEvent("resumed_working", `Resumed active coding in ${ideName}`);
+              }
+              openSess.status = "active";
+            } else if (state === "idle") {
+              openSess.idle_seconds = (Number(openSess.idle_seconds) || 0) + boundedGap;
+              if (prevState !== "idle") {
+                pushEvent("became_idle", `Session paused (idle detected in ${ideName})`);
+              }
+              openSess.status = "idle";
+            } else if (state === "disconnected") {
+              openSess.ended_at = recordedIso;
+              openSess.status = "closed";
+              openSess.close_reason = "client_disconnected";
+              pushEvent("ide_disconnected", `Disconnected ${ideName}`);
+            }
+            openSess.last_heartbeat_at = recordedIso;
+            openSess.project_id = projId || openSess.project_id;
+            openSess.project_name = projName || openSess.project_name;
+            openSess.task_id = clean.task_id || openSess.task_id;
+            openSess.task_title = taskTitle || openSess.task_title;
+            openSess.workspace_name = conn.workspace_name;
+            openSess.git_branch = conn.git_branch;
+          }
+        }
+
+        if (!openSess && state !== "disconnected") {
+          const newSess = {
+            id: uid("isess"),
+            employee_id: empId,
+            connection_id: conn.id,
+            device_id: deviceId,
+            ide_name: ideName,
+            project_id: projId,
+            project_name: projName,
+            task_id: clean.task_id || null,
+            task_title: taskTitle,
+            workspace_name: conn.workspace_name,
+            git_branch: conn.git_branch,
+            started_at: recordedIso,
+            last_heartbeat_at: recordedIso,
+            ended_at: null,
+            connection_seconds: 0,
+            active_seconds: 0,
+            idle_seconds: 0,
+            status: state === "idle" ? "idle" : "active",
+            flag_reason: "",
+            close_reason: "",
+            timezone: tz
+          };
+          db.ide_working_sessions.unshift(newSess);
+          pushEvent("session_started", `Started verified working session on ${projName}`);
+        } else if (!openSess && state === "disconnected") {
+          pushEvent("ide_disconnected", `Disconnected ${ideName}`);
+        }
+
+        if (prevProj && projName && prevProj !== projName) {
+          pushEvent("project_changed", `Switched project from "${prevProj}" to "${projName}"`);
+        }
+        if (prevTask && taskTitle && prevTask !== taskTitle) {
+          pushEvent("task_changed", `Switched task from "${prevTask}" to "${taskTitle}"`);
+        }
+
+        // Persist project/task workspace association
+        db.ide_project_task_associations = db.ide_project_task_associations || [];
+        if (conn.workspace_name) {
+          let assoc = db.ide_project_task_associations.find(a => a.employee_id === empId && a.workspace_name === conn.workspace_name);
+          if (!assoc) {
+            db.ide_project_task_associations.unshift({
+              id: uid("iassoc"),
+              employee_id: empId,
+              workspace_name: conn.workspace_name,
+              git_branch: conn.git_branch,
+              project_id: projId,
+              project_name: projName,
+              task_id: clean.task_id || null,
+              task_title: taskTitle,
+              updated_at: recordedIso
+            });
+          } else {
+            assoc.git_branch = conn.git_branch || assoc.git_branch;
+            assoc.project_id = projId || assoc.project_id;
+            assoc.project_name = projName || assoc.project_name;
+            assoc.task_id = clean.task_id || assoc.task_id;
+            assoc.task_title = taskTitle || assoc.task_title;
+            assoc.updated_at = recordedIso;
+          }
+        }
+
+        this.recomputeSummaries(db);
+        HynaDB.save(db);
+        return { ok: true, connection: conn, heartbeat: hbRec };
+      },
+
+      recomputeSummaries(db) {
+        const tz = this.resolveTimeZone(db);
+        const sessions = Array.isArray(db.ide_working_sessions) ? db.ide_working_sessions : [];
+        const approvedCorrs = (Array.isArray(db.ide_time_corrections) ? db.ide_time_corrections : [])
+          .filter(c => c.status === "Approved");
+        const map = new Map();
+
+        const addBucket = (empId, periodType, periodKey, activeSec, connSec, idleSec, count) => {
+          const id = `sum_${empId}_${periodType}_${periodKey}`;
+          const prev = map.get(id) || {
+            id,
+            employee_id: empId,
+            period_type: periodType,
+            period_key: periodKey,
+            project_id: null,
+            ide_name: "All",
+            verified_active_seconds: 0,
+            connection_seconds: 0,
+            idle_seconds: 0,
+            session_count: 0,
+            updated_at: new Date().toISOString()
+          };
+          prev.verified_active_seconds += activeSec;
+          prev.connection_seconds += connSec;
+          prev.idle_seconds += idleSec;
+          prev.session_count += count;
+          map.set(id, prev);
+        };
+
+        sessions.forEach(s => {
+          if (!s.employee_id) return;
+          const dk = this.getDateKey(s.started_at, tz);
+          const mk = dk.slice(0, 7);
+          const activeSec = Math.max(0, Number(s.active_seconds) || 0);
+          const connSec = Math.max(activeSec, Number(s.connection_seconds) || 0);
+          const idleSec = Math.max(0, Number(s.idle_seconds) || 0);
+          addBucket(s.employee_id, "daily", dk, activeSec, connSec, idleSec, 1);
+          addBucket(s.employee_id, "monthly", mk, activeSec, connSec, idleSec, 1);
+        });
+
+        approvedCorrs.forEach(c => {
+          if (!c.employee_id || !c.target_date) return;
+          const dk = String(c.target_date).slice(0, 10);
+          const mk = dk.slice(0, 7);
+          const adjSec = Math.round((Number(c.delta_minutes) || 0) * 60);
+          if (adjSec !== 0) {
+            addBucket(c.employee_id, "daily", dk, adjSec, Math.max(0, adjSec), 0, 0);
+            addBucket(c.employee_id, "monthly", mk, adjSec, Math.max(0, adjSec), 0, 0);
+          }
+        });
+
+        db.ide_working_hour_summaries = Array.from(map.values()).slice(0, 500);
+      },
+
+      computeAnalytics(db, filterKey = "last7", customStart = "", customEnd = "", nowMs = Date.now()) {
+        const settings = this.getSettings(db);
+        const tz = settings.timezone;
+        const bounds = this.getRangeBounds(filterKey, tz, customStart, customEnd, new Date(nowMs));
+
+        const staffEmployees = (db.employees || []).filter(e => {
+          const em = (e.email || "").trim().toLowerCase();
+          return em !== "vigneshvelappan73051@gmail.com" && em !== "ceo@hynastudio.com" && e.id !== "ceo";
+        });
+        const connections = Array.isArray(db.ide_connections) ? db.ide_connections : [];
+        const devices = Array.isArray(db.ide_devices) ? db.ide_devices : [];
+        const sessions = Array.isArray(db.ide_working_sessions) ? db.ide_working_sessions : [];
+        const events = Array.isArray(db.ide_activity_events) ? db.ide_activity_events : [];
+        const corrections = Array.isArray(db.ide_time_corrections) ? db.ide_time_corrections : [];
+        const projects = Array.isArray(db.projects) ? db.projects : [];
+        const auditLogs = Array.isArray(db.ide_audit_logs) ? db.ide_audit_logs : [];
+
+        // Build unified employee directory covering staff + any connected IDE user
+        const empList = staffEmployees.map(e => ({ ...e }));
+        connections.forEach(c => {
+          if (c.employee_id && !empList.some(e => e.id === c.employee_id)) {
+            empList.push({
+              id: c.employee_id,
+              name: c.employee_name || "Developer",
+              email: c.employee_email || "",
+              designation: c.employee_designation || "Developer",
+              department: "Engineering"
+            });
+          }
+        });
+
+        const approvedCorrs = corrections.filter(c => c.status === "Approved");
+
+        const rows = empList.map(emp => {
+          const empConns = connections.filter(c => c.employee_id === emp.id);
+          // Most recently updated connection first
+          empConns.sort((a, b) => Date.parse(b.last_heartbeat_at || b.updated_at || 0) - Date.parse(a.last_heartbeat_at || a.updated_at || 0));
+          const primaryConn = empConns[0] || null;
+          const liveStatus = primaryConn ? this.resolveConnectionStatus(primaryConn, settings, nowMs) : "disconnected";
+          const empSessions = sessions.filter(s => s.employee_id === emp.id);
+          const empCorrs = approvedCorrs.filter(c => c.employee_id === emp.id);
+          const empDevices = devices.filter(d => d.employee_id === emp.id);
+
+          let todayActive = 0, todayConn = 0;
+          let weekActive = 0, weekConn = 0;
+          let monthActive = 0, monthConn = 0;
+          let rangeActive = 0, rangeConn = 0;
+          let totalActive = 0, totalConn = 0;
+          const byDateMap = new Map();
+
+          empSessions.forEach(s => {
+            const dk = this.getDateKey(s.started_at, tz);
+            const act = Math.max(0, Number(s.active_seconds) || 0);
+            const con = Math.max(act, Number(s.connection_seconds) || 0);
+            totalActive += act;
+            totalConn += con;
+            if (dk === bounds.today) { todayActive += act; todayConn += con; }
+            if (dk >= bounds.weekStart && dk <= bounds.today) { weekActive += act; weekConn += con; }
+            if (dk >= bounds.monthStart && dk <= bounds.today) { monthActive += act; monthConn += con; }
+            if (dk >= bounds.start && dk <= bounds.end) { rangeActive += act; rangeConn += con; }
+
+            const dayAgg = byDateMap.get(dk) || { date: dk, activeSec: 0, connSec: 0, sessions: 0 };
+            dayAgg.activeSec += act;
+            dayAgg.connSec += con;
+            dayAgg.sessions += 1;
+            byDateMap.set(dk, dayAgg);
+          });
+
+          empCorrs.forEach(c => {
+            const dk = String(c.target_date || "").slice(0, 10);
+            const adj = Math.round((Number(c.delta_minutes) || 0) * 60);
+            if (!dk || adj === 0) return;
+            totalActive = Math.max(0, totalActive + adj);
+            if (dk === bounds.today) todayActive = Math.max(0, todayActive + adj);
+            if (dk >= bounds.weekStart && dk <= bounds.today) weekActive = Math.max(0, weekActive + adj);
+            if (dk >= bounds.monthStart && dk <= bounds.today) monthActive = Math.max(0, monthActive + adj);
+            if (dk >= bounds.start && dk <= bounds.end) rangeActive = Math.max(0, rangeActive + adj);
+            const dayAgg = byDateMap.get(dk) || { date: dk, activeSec: 0, connSec: 0, sessions: 0 };
+            dayAgg.activeSec = Math.max(0, dayAgg.activeSec + adj);
+            byDateMap.set(dk, dayAgg);
+          });
+
+          const activeDaysCount = byDateMap.size || 0;
+          const avgDailyActive = activeDaysCount ? Math.round(totalActive / activeDaysCount) : 0;
+          const latestSess = empSessions[0] || null;
+          const activeSessionCount = empSessions.filter(s => s.status === "active" || s.status === "idle").length;
+
+          return {
+            emp,
+            conn: primaryConn,
+            devices: empDevices,
+            liveStatus,
+            ideName: primaryConn ? primaryConn.ide_name : "Not Connected",
+            currentProject: (primaryConn && primaryConn.current_project_name) || (latestSess && latestSess.project_name) || "—",
+            currentTask: (primaryConn && primaryConn.current_task_title) || (latestSess && latestSess.task_title) || "—",
+            workspaceName: (primaryConn && primaryConn.workspace_name) || (latestSess && latestSess.workspace_name) || "—",
+            gitBranch: (primaryConn && primaryConn.git_branch) || (latestSess && latestSess.git_branch) || "—",
+            todayActive, todayConn,
+            weekActive, weekConn,
+            monthActive, monthConn,
+            rangeActive, rangeConn,
+            totalActive, totalConn,
+            avgDailyActive,
+            activeSessionCount,
+            sessions: empSessions,
+            byDate: Array.from(byDateMap.values()).sort((a, b) => (a.date < b.date ? 1 : -1))
+          };
+        });
+
+        // Overview 10 KPIs strictly from real records
+        const connectedRows = rows.filter(r => Boolean(r.conn));
+        const onlineCount = rows.filter(r => r.liveStatus === "online").length;
+        const idleCount = rows.filter(r => r.liveStatus === "idle").length;
+        const offlineCount = rows.filter(r => r.liveStatus === "offline").length;
+        const disconnectedCount = rows.filter(r => r.liveStatus === "disconnected").length;
+
+        const sumTodayActive = rows.reduce((s, r) => s + r.todayActive, 0);
+        const sumTodayConn = rows.reduce((s, r) => s + r.todayConn, 0);
+        const sumWeekActive = rows.reduce((s, r) => s + r.weekActive, 0);
+        const sumMonthActive = rows.reduce((s, r) => s + r.monthActive, 0);
+
+        const sessionsInRange = sessions.filter(s => {
+          const dk = this.getDateKey(s.started_at, tz);
+          return dk >= bounds.start && dk <= bounds.end;
+        });
+
+        const activeProjectNames = new Set(
+          projects.filter(p => (p.status || "Active") !== "Completed").map(p => p.name)
+        );
+        sessionsInRange.forEach(s => { if (s.project_name) activeProjectNames.add(s.project_name); });
+
+        // Analytics breakdowns within selected date bounds
+        const dailyChartMap = new Map();
+        // Pre-fill days for ranges up to 31 days
+        let cursor = bounds.start;
+        let guard = 0;
+        while (cursor <= bounds.end && guard < 45) {
+          dailyChartMap.set(cursor, { key: cursor, label: cursor.slice(5), activeSec: 0, connSec: 0 });
+          cursor = this.shiftDateKey(cursor, 1);
+          guard++;
+        }
+
+        const weeklyMap = new Map();
+        const monthlyMap = new Map();
+        const ideUsageMap = new Map([["VS Code", 0], ["Cursor", 0], ["Antigravity", 0]]);
+        const projectMap = new Map();
+
+        sessions.forEach(s => {
+          const dk = this.getDateKey(s.started_at, tz);
+          const act = Math.max(0, Number(s.active_seconds) || 0);
+          const con = Math.max(act, Number(s.connection_seconds) || 0);
+
+          // Monthly across all stored history (last 6 months)
+          const mk = dk.slice(0, 7);
+          const mPrev = monthlyMap.get(mk) || { key: mk, activeSec: 0, connSec: 0 };
+          mPrev.activeSec += act;
+          mPrev.connSec += con;
+          monthlyMap.set(mk, mPrev);
+
+          // Weekly bucket key (Monday start date)
+          const [y, m, d] = dk.split("-").map(Number);
+          const dt = new Date(Date.UTC(y, m - 1, d));
+          const dow = dt.getUTCDay();
+          const wkStart = this.shiftDateKey(dk, dow === 0 ? -6 : 1 - dow);
+          const wPrev = weeklyMap.get(wkStart) || { key: wkStart, activeSec: 0, connSec: 0 };
+          wPrev.activeSec += act;
+          wPrev.connSec += con;
+          weeklyMap.set(wkStart, wPrev);
+
+          if (dk >= bounds.start && dk <= bounds.end) {
+            const dObj = dailyChartMap.get(dk) || { key: dk, label: dk.slice(5), activeSec: 0, connSec: 0 };
+            dObj.activeSec += act;
+            dObj.connSec += con;
+            dailyChartMap.set(dk, dObj);
+
+            const ide = s.ide_name || "VS Code";
+            ideUsageMap.set(ide, (ideUsageMap.get(ide) || 0) + act);
+
+            const pName = s.project_name || "Unassigned Workspace";
+            const pObj = projectMap.get(pName) || { name: pName, activeSec: 0, connSec: 0, sessions: 0 };
+            pObj.activeSec += act;
+            pObj.connSec += con;
+            pObj.sessions += 1;
+            projectMap.set(pName, pObj);
+          }
+        });
+
+        return {
+          settings,
+          tz,
+          bounds,
+          kpis: {
+            totalRegistered: empList.length,
+            connectedEmployees: connectedRows.length,
+            onlineDevelopers: onlineCount,
+            idleEmployees: idleCount,
+            offlineEmployees: offlineCount,
+            disconnectedEmployees: disconnectedCount,
+            todayActiveSec: sumTodayActive,
+            todayConnSec: sumTodayConn,
+            weekActiveSec: sumWeekActive,
+            monthActiveSec: sumMonthActive,
+            totalSessions: sessionsInRange.length,
+            allSessionsCount: sessions.length,
+            activeProjects: activeProjectNames.size
+          },
+          rows,
+          sessionsInRange,
+          allSessions: sessions,
+          events,
+          corrections,
+          auditLogs,
+          projects,
+          charts: {
+            daily: Array.from(dailyChartMap.values()),
+            weekly: Array.from(weeklyMap.values()).sort((a, b) => a.key.localeCompare(b.key)).slice(-6),
+            monthly: Array.from(monthlyMap.values()).sort((a, b) => a.key.localeCompare(b.key)).slice(-6),
+            employees: rows.slice().sort((a, b) => b.rangeActive - a.rangeActive),
+            ides: Array.from(ideUsageMap.entries()).map(([name, activeSec]) => ({ name, activeSec })),
+            projects: Array.from(projectMap.values()).sort((a, b) => b.activeSec - a.activeSec)
+          }
+        };
+      },
+
+      ensureEmployeeConnectionToken(empId, actor) {
+        const db = HynaDB.load();
+        HynaDB.assertAdmin(actor);
+        const emp = (db.employees || []).find(e => e.id === empId);
+        if (!emp) throw new Error("Employee not found in directory");
+        db.ide_connections = db.ide_connections || [];
+        let conn = db.ide_connections.find(c => c.employee_id === emp.id);
+        const newToken = "hyna_ide_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        if (!conn) {
+          conn = {
+            id: uid("iconn"),
+            employee_id: emp.id,
+            employee_name: emp.name,
+            employee_email: emp.email,
+            employee_designation: emp.designation || "Developer",
+            api_token: newToken,
+            ide_name: "Not Paired",
+            device_id: "",
+            machine_label: "",
+            os_name: "",
+            status: "disconnected",
+            activity_state: "disconnected",
+            current_project_id: null,
+            current_project_name: "",
+            current_task_id: null,
+            current_task_title: "",
+            workspace_name: "",
+            git_branch: "",
+            first_connected_at: null,
+            last_connected_at: null,
+            last_heartbeat_at: null,
+            last_active_at: null,
+            disconnected_at: null,
+            metadata_only_consent: true,
+            updated_at: new Date().toISOString()
+          };
+          db.ide_connections.unshift(conn);
+        } else {
+          conn.api_token = newToken;
+          conn.updated_at = new Date().toISOString();
+        }
+        this.logAudit(db, actor, "GENERATE_IDE_TOKEN", emp.id, `Provisioned IDE pairing token for ${emp.name}`);
+        HynaDB.save(db);
+        return conn;
+      },
+
+      revokeDevice(deviceId, actor) {
+        const db = HynaDB.load();
+        HynaDB.assertAdmin(actor);
+        const dev = (db.ide_devices || []).find(d => d.id === deviceId);
+        if (!dev) throw new Error("Device not found");
+        dev.is_revoked = true;
+        const conn = (db.ide_connections || []).find(c => c.device_id === dev.device_identifier && c.employee_id === dev.employee_id);
+        if (conn) {
+          conn.status = "disconnected";
+          conn.activity_state = "disconnected";
+          conn.disconnected_at = new Date().toISOString();
+        }
+        this.logAudit(db, actor, "REVOKE_IDE_DEVICE", dev.id, `Revoked device ${dev.device_identifier}`);
+        HynaDB.save(db);
+      },
+
+      flagSession(sessionId, reason, actor) {
+        const db = HynaDB.load();
+        HynaDB.assertAdmin(actor);
+        const sess = (db.ide_working_sessions || []).find(s => s.id === sessionId);
+        if (!sess) throw new Error("Session not found");
+        const clearing = sess.status === "flagged" && !reason;
+        if (clearing) {
+          sess.status = sess.ended_at ? "closed" : "active";
+          sess.flag_reason = "";
+          this.logAudit(db, actor, "UNFLAG_SESSION", sess.id, "Cleared unusual session flag");
+        } else {
+          sess.status = "flagged";
+          sess.flag_reason = (reason || "").trim() || "Flagged for manual verification";
+          this.logAudit(db, actor, "FLAG_UNUSUAL_SESSION", sess.id, sess.flag_reason);
+        }
+        HynaDB.save(db);
+      },
+
+      submitTimeCorrection(input, actor) {
+        const db = HynaDB.load();
+        const emp = (db.employees || []).find(e => e.id === input.employee_id || (actor && actor.email && (e.email || "").toLowerCase() === actor.email.toLowerCase()));
+        if (!emp) throw new Error("Employee record required");
+        db.ide_time_corrections = db.ide_time_corrections || [];
+        const corr = {
+          id: uid("icorr"),
+          employee_id: emp.id,
+          employee_name: emp.name,
+          session_id: input.session_id || null,
+          target_date: input.target_date || this.getDateKey(new Date(), this.resolveTimeZone(db)),
+          requested_minutes: Math.round(Number(input.delta_minutes) || 0),
+          delta_minutes: Math.round(Number(input.delta_minutes) || 0),
+          project_id: input.project_id || null,
+          project_name: input.project_name || "",
+          reason: (input.reason || "").trim() || "Manual working time correction",
+          status: "Pending",
+          requested_at: new Date().toISOString(),
+          reviewed_by: null,
+          reviewed_at: null,
+          review_note: ""
+        };
+        db.ide_time_corrections.unshift(corr);
+        db.ide_activity_events = db.ide_activity_events || [];
+        db.ide_activity_events.unshift({
+          id: uid("iev"),
+          employee_id: emp.id,
+          employee_name: emp.name,
+          connection_id: null,
+          device_id: "",
+          event_type: "correction_submitted",
+          ide_name: "Portal",
+          project_name: corr.project_name,
+          task_title: "",
+          details: `Requested ${corr.delta_minutes >= 0 ? "+" : ""}${corr.delta_minutes}m adjustment on ${corr.target_date}: ${corr.reason}`,
+          metadata: {},
+          occurred_at: corr.requested_at
+        });
+        this.logAudit(db, actor, "SUBMIT_TIME_CORRECTION", corr.id, `${emp.name}: ${corr.delta_minutes}m on ${corr.target_date}`);
+        HynaDB.save(db);
+        return corr;
+      },
+
+      reviewTimeCorrection(corrId, decision, note, actor) {
+        const db = HynaDB.load();
+        HynaDB.assertAdmin(actor);
+        const corr = (db.ide_time_corrections || []).find(c => c.id === corrId);
+        if (!corr) throw new Error("Time correction request not found");
+        corr.status = decision === "Approved" ? "Approved" : "Rejected";
+        corr.reviewed_by = (actor && (actor.name || actor.email)) || "CEO";
+        corr.reviewed_at = new Date().toISOString();
+        corr.review_note = (note || "").trim();
+        this.recomputeSummaries(db);
+        this.logAudit(db, actor, `TIME_CORRECTION_${corr.status.toUpperCase()}`, corr.id, `${corr.employee_name} (${corr.delta_minutes}m on ${corr.target_date})`);
+        HynaDB.save(db);
+        return corr;
+      },
+
+      saveSettings(cfg, actor) {
+        const db = HynaDB.load();
+        HynaDB.assertAdmin(actor);
+        db.ide_settings = Object.assign({}, db.ide_settings || {}, {
+          id: "default",
+          idle_timeout_seconds: Math.max(30, Math.round(Number(cfg.idle_timeout_seconds) || 300)),
+          offline_timeout_seconds: Math.max(60, Math.round(Number(cfg.offline_timeout_seconds) || 600)),
+          daily_target_hours: Math.max(1, Number(cfg.daily_target_hours) || 8),
+          weekly_target_hours: Math.max(1, Number(cfg.weekly_target_hours) || 40),
+          monthly_target_hours: Math.max(1, Number(cfg.monthly_target_hours) || 160),
+          timezone: this.resolveTimeZone(db),
+          strict_privacy_mode: true,
+          updated_by: (actor && actor.email) || "ceo@hynastudio.com",
+          updated_at: new Date().toISOString()
+        });
+        this.logAudit(db, actor, "UPDATE_IDE_SETTINGS", "default", `Idle ${db.ide_settings.idle_timeout_seconds}s, Daily target ${db.ide_settings.daily_target_hours}h`);
+        HynaDB.save(db);
+        return db.ide_settings;
+      },
+
+      csvCell(v) {
+        const s = String(v == null ? "" : v);
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      },
+
+      buildWorkingHoursCsv(snap) {
+        const header = [
+          "Employee Name", "Employee ID", "Designation", "IDE", "Status",
+          "Current Project", "Current Task", "Verified Hours Today", "Connection Hours Today",
+          "Verified Hours Week", "Verified Hours Month", "Verified Hours Selected Range", "Avg Daily Hours"
+        ];
+        const lines = [header.map(c => this.csvCell(c)).join(",")];
+        snap.rows.forEach(r => {
+          lines.push([
+            r.emp.name,
+            r.emp.id,
+            r.emp.designation || "Staff",
+            r.ideName,
+            r.liveStatus,
+            r.currentProject,
+            r.currentTask,
+            this.formatHoursDecimal(r.todayActive),
+            this.formatHoursDecimal(r.todayConn),
+            this.formatHoursDecimal(r.weekActive),
+            this.formatHoursDecimal(r.monthActive),
+            this.formatHoursDecimal(r.rangeActive),
+            this.formatHoursDecimal(r.avgDailyActive)
+          ].map(c => this.csvCell(c)).join(","));
+        });
+        return lines.join("\n");
+      }
+    };
+
+    /* IDE Integration UI State & Rendering Engine */
+    const ideUiState = {
+      filter: "last7",
+      customStart: "",
+      customEnd: "",
+      search: "",
+      status: "all",
+      ide: "all",
+      metricMode: "active", // "active" | "conn"
+      timelineEmpId: "all",
+      timelineDate: "",
+      timelineEvent: "all",
+      pollTimer: null,
+      detailEmpId: null,
+      detailTab: "connection"
+    };
+
+    const IDE_EVENT_LABELS = {
+      ide_connected: { label: "IDE Connected", dot: "#22c55e" },
+      session_started: { label: "Working Session Started", dot: "#13d4ff" },
+      became_idle: { label: "Became Idle", dot: "#f59e0b" },
+      resumed_working: { label: "Resumed Working", dot: "#34d399" },
+      project_changed: { label: "Project Changed", dot: "#a78bfa" },
+      task_changed: { label: "Task Changed", dot: "#38bdf8" },
+      ide_disconnected: { label: "IDE Disconnected", dot: "#94a3b8" },
+      correction_submitted: { label: "Time Correction Requested", dot: "#fbbf24" }
+    };
+
+    function getIdeStatusBadge(status) {
+      const map = {
+        online: { cls: "online", text: "Online · Working" },
+        idle: { cls: "idle", text: "Idle" },
+        offline: { cls: "offline", text: "Offline" },
+        disconnected: { cls: "disconnected", text: "Disconnected" }
+      };
+      const cfg = map[status] || map.disconnected;
+      return `<span class="ide-status-pill ${cfg.cls}"><span class="ide-status-dot"></span>${esc(cfg.text)}</span>`;
+    }
+
+    function stopIdePolling() {
+      if (ideUiState.pollTimer) {
+        clearInterval(ideUiState.pollTimer);
+        ideUiState.pollTimer = null;
+      }
+    }
+
+    function startIdePolling() {
+      stopIdePolling();
+      ideUiState.pollTimer = setInterval(() => {
+        const sec = document.getElementById("v-ide");
+        if (!sec || sec.classList.contains("hide")) {
+          stopIdePolling();
+          return;
+        }
+        if (typeof HynaSupabase !== "undefined" && typeof HynaSupabase.refreshIdeData === "function") {
+          HynaSupabase.refreshIdeData().then(updated => {
+            if (updated) renderIdeIntegrationSection();
+          }).catch(() => { });
+        } else {
+          renderIdeIntegrationSection();
+        }
+      }, 15000);
+    }
+
+    function buildBarChartSvg(items, opts) {
+      const metricKey = opts.metricKey || "activeSec";
+      const targetSec = Number(opts.targetSec || 0);
+      const maxVal = Math.max(
+        3600,
+        targetSec,
+        ...items.map(it => Number(it[metricKey] || 0))
+      );
+      if (!items.length) {
+        return `<div class="ide-empty-box" style="padding:20px"><b>No recorded intervals in range</b>Connect an IDE workspace to plot real working hours.</div>`;
+      }
+      const w = 440, h = 165, padL = 34, padB = 26, padT = 16, padR = 10;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const barStep = plotW / Math.max(1, items.length);
+      const barW = Math.max(10, Math.min(34, barStep * 0.56));
+      const fillCol = metricKey === "connSec" ? "#0ea5e9" : "#2f5bff";
+
+      let gridLines = "";
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH * i) / 3;
+        const hrs = ((maxVal * (3 - i)) / 3 / 3600).toFixed(1).replace(/\.0$/, "");
+        gridLines += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3 3"/>`;
+        gridLines += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="9.5" fill="#64748b">${hrs}h</text>`;
+      }
+
+      let targetLine = "";
+      if (targetSec > 0 && targetSec <= maxVal) {
+        const ty = padT + plotH * (1 - targetSec / maxVal);
+        targetLine = `<line x1="${padL}" y1="${ty}" x2="${w - padR}" y2="${ty}" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 3"/><text x="${w - padR - 2}" y="${ty - 4}" text-anchor="end" font-size="9" fill="#059669">Target ${(targetSec / 3600).toFixed(0)}h</text>`;
+      }
+
+      const bars = items.map((it, idx) => {
+        const val = Number(it[metricKey] || 0);
+        const bh = Math.max(val > 0 ? 3 : 0, (val / maxVal) * plotH);
+        const cx = padL + idx * barStep + barStep / 2;
+        const x = cx - barW / 2;
+        const y = padT + plotH - bh;
+        const lbl = String(it.label || it.key || it.name || "").slice(0, 8);
+        const tip = `${it.label || it.key || it.name}: ${HynaIdeEngine.formatDuration(val)}`;
+        return `
+          <g>
+            <title>${esc(tip)}</title>
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fillCol}" fill-opacity="0.88"/>
+            <text x="${cx.toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9.5" fill="#5b6275">${esc(lbl)}</text>
+          </g>`;
+      }).join("");
+
+      return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:175px;display:block;overflow:visible">${gridLines}${targetLine}${bars}</svg>`;
+    }
+
+    function buildHorizontalDist(items, emptyTitle) {
+      const valid = items.filter(it => Number(it.sec || 0) > 0 || items.length <= 4);
+      const maxSec = Math.max(1, ...items.map(it => Number(it.sec || 0)));
+      if (!items.length || maxSec <= 1 && items.every(i => !i.sec)) {
+        return `<div class="ide-empty-box" style="padding:20px"><b>${esc(emptyTitle || "No recorded hours")}</b>Waiting for IDE working session telemetry.</div>`;
+      }
+      return valid.slice(0, 7).map(it => {
+        const sec = Number(it.sec || 0);
+        const pct = Math.min(100, Math.round((sec / maxSec) * 100));
+        return `
+          <div style="margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+              <span style="color:#0f1230;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%">${esc(it.label)}</span>
+              <span style="color:#2f5bff;font-weight:700">${esc(HynaIdeEngine.formatDuration(sec))}${it.extra ? ` <span style="color:#64748b;font-weight:500">(${esc(it.extra)})</span>` : ""}</span>
+            </div>
+            <div style="height:7px;border-radius:999px;background:#e2ecfb;overflow:hidden">
+              <div style="height:100%;width:${sec > 0 ? Math.max(4, pct) : 0}%;border-radius:999px;background:${it.color || 'linear-gradient(90deg,#2f5bff,#0ea5e9)'}"></div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function triggerIdeSchemaSqlCopy() {
+      const msg = "Open /Users/mac/hynastudio/office/supabase_ide_schema.sql and run it in Supabase SQL Editor.";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => { });
+      }
+      toast("Run office/supabase_ide_schema.sql in Supabase SQL Editor to activate cloud telemetry.", "wr");
+    }
+
+    function downloadIdeCsvReport() {
+      const db = HynaDB.load();
+      const snap = HynaIdeEngine.computeAnalytics(db, ideUiState.filter, ideUiState.customStart, ideUiState.customEnd);
+      const csv = HynaIdeEngine.buildWorkingHoursCsv(snap);
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hyna-ide-working-hours-${snap.bounds.start}-to-${snap.bounds.end}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      try {
+        HynaIdeEngine.logAudit(db, HynaDB.resolveCurrentUser(), "EXPORT_IDE_CSV", ideUiState.filter, `Exported ${snap.rows.length} employee records`);
+        HynaDB.save(db);
+      } catch (e) { }
+      toast("Working hours CSV exported", "ok");
+    }
+
+    function openIdeSettingsModal() {
+      const db = HynaDB.load();
+      const s = HynaIdeEngine.getSettings(db);
+      const box = $("#modal-box");
+      box.classList.remove("wide", "np-modal");
+      box.classList.add("ide-dark-modal");
+      box.innerHTML = `
+        <div class="hd">
+          <h2>IDE Monitoring &amp; Target Configuration</h2>
+          <button class="ide-btn" onclick="closeModal()">✕</button>
+        </div>
+        <p class="ide-sub" style="margin-bottom:14px">Strict privacy lock is permanently enforced. Configure inactivity timeouts and daily/weekly/monthly benchmarks (${esc(s.timezone)}).</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field"><label>Idle Timeout (seconds)</label><input id="ide-cfg-idle" type="number" min="30" max="3600" value="${esc(s.idle_timeout_seconds)}"></div>
+          <div class="field"><label>Offline Cutoff (seconds)</label><input id="ide-cfg-offline" type="number" min="60" max="7200" value="${esc(s.offline_timeout_seconds)}"></div>
+          <div class="field"><label>Daily Working Target (hours)</label><input id="ide-cfg-daily" type="number" min="1" max="24" step="0.5" value="${esc(s.daily_target_hours)}"></div>
+          <div class="field"><label>Weekly Working Target (hours)</label><input id="ide-cfg-weekly" type="number" min="1" max="120" step="1" value="${esc(s.weekly_target_hours)}"></div>
+          <div class="field"><label>Monthly Working Target (hours)</label><input id="ide-cfg-monthly" type="number" min="1" max="400" step="1" value="${esc(s.monthly_target_hours)}"></div>
+          <div class="field"><label>Company Reporting Timezone</label><input type="text" value="${esc(s.timezone)}" disabled></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+          <button class="ide-btn" onclick="closeModal()">Cancel</button>
+          <button class="ide-btn on" id="ide-cfg-save">Save Policy Targets</button>
+        </div>
+      `;
+      $("#modal-layer").classList.remove("hide");
+      $("#ide-cfg-save").onclick = () => {
+        try {
+          HynaIdeEngine.saveSettings({
+            idle_timeout_seconds: $("#ide-cfg-idle").value,
+            offline_timeout_seconds: $("#ide-cfg-offline").value,
+            daily_target_hours: $("#ide-cfg-daily").value,
+            weekly_target_hours: $("#ide-cfg-weekly").value,
+            monthly_target_hours: $("#ide-cfg-monthly").value
+          }, HynaDB.resolveCurrentUser());
+          closeModal();
+          renderIdeIntegrationSection();
+          toast("IDE monitoring targets updated", "ok");
+        } catch (err) {
+          toast(err.message || "Failed to save configuration", "er");
+        }
+      };
+    }
+
+    function buildExtensionSettingsSnippet(empId, apiToken) {
+      const supaUrl = (typeof HynaSupabase !== "undefined" && HynaSupabase.url) ? HynaSupabase.url : "https://dswfycotgaqcxmzhvfkg.supabase.co";
+      const supaKey = (typeof HynaSupabase !== "undefined" && HynaSupabase.anonKey) ? HynaSupabase.anonKey : "<YOUR_SUPABASE_PUBLISHABLE_KEY>";
+      return JSON.stringify({
+        "hynaIde.supabaseUrl": supaUrl,
+        "hynaIde.supabaseAnonKey": supaKey,
+        "hynaIde.employeeId": empId || "",
+        "hynaIde.apiToken": apiToken || "",
+        "hynaIde.heartbeatIntervalSeconds": 60,
+        "hynaIde.idleTimeoutSeconds": 300
+      }, null, 2);
+    }
+
+    function openIdePairingModal(preselectEmpId) {
+      const db = HynaDB.load();
+      const snap = HynaIdeEngine.computeAnalytics(db, ideUiState.filter, ideUiState.customStart, ideUiState.customEnd);
+      const emps = snap.rows.map(r => r.emp);
+      const selEmpId = preselectEmpId || (emps[0] ? emps[0].id : "");
+      const existingConn = (db.ide_connections || []).find(c => c.employee_id === selEmpId);
+      const box = $("#modal-box");
+      box.classList.remove("wide", "np-modal");
+      box.classList.add("ide-dark-modal");
+      box.innerHTML = `
+        <div class="hd">
+          <h2>IDE Pairing Tokens &amp; Extension Setup</h2>
+          <button class="ide-btn" onclick="closeModal()">✕</button>
+        </div>
+        <p class="ide-sub" style="margin-bottom:14px">Provision a unique pairing token for VS Code, Cursor, or Antigravity. Companion extension folder: <code>office/hyna-ide-extension</code>.</p>
+        ${!emps.length ? `<div class="ide-empty-box"><b>No staff profiles found</b>Add employees in Workforce Directory before issuing IDE tokens.</div>` : `
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+            <div class="field" style="flex:1;min-width:220px;margin:0">
+              <label>Select Employee</label>
+              <select id="ide-pair-emp">${emps.map(e => `<option value="${esc(e.id)}"${e.id === selEmpId ? " selected" : ""}>${esc(e.name)} (${esc(e.id)})</option>`).join("")}</select>
+            </div>
+            <button class="ide-btn on" id="ide-pair-gen">Generate / Rotate Token</button>
+          </div>
+          <div class="field">
+            <label>Active API Pairing Token</label>
+            <input id="ide-pair-token" readonly value="${esc(existingConn && existingConn.api_token ? existingConn.api_token : "Not provisioned yet — click Generate / Rotate Token")}">
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label>VS Code / Cursor / Antigravity User Settings (settings.json)</label>
+            <textarea id="ide-pair-json" rows="8" readonly style="font-family:monospace;font-size:12px">${esc(buildExtensionSettingsSnippet(selEmpId, existingConn ? existingConn.api_token : ""))}</textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px">
+            <button class="ide-btn cyan" id="ide-pair-copy">Copy Settings JSON</button>
+            <button class="ide-btn" onclick="closeModal()">Close</button>
+          </div>
+        `}
+      `;
+      $("#modal-layer").classList.remove("hide");
+      const empSel = $("#ide-pair-emp");
+      if (empSel) {
+        empSel.onchange = () => openIdePairingModal(empSel.value);
+      }
+      const genBtn = $("#ide-pair-gen");
+      if (genBtn) {
+        genBtn.onclick = () => {
+          try {
+            const empId = $("#ide-pair-emp").value;
+            const conn = HynaIdeEngine.ensureEmployeeConnectionToken(empId, HynaDB.resolveCurrentUser());
+            $("#ide-pair-token").value = conn.api_token;
+            $("#ide-pair-json").value = buildExtensionSettingsSnippet(empId, conn.api_token);
+            renderIdeIntegrationSection();
+            toast("IDE pairing token provisioned", "ok");
+          } catch (err) {
+            toast(err.message || "Token generation failed", "er");
+          }
+        };
+      }
+      const copyBtn = $("#ide-pair-copy");
+      if (copyBtn) {
+        copyBtn.onclick = () => {
+          const txt = $("#ide-pair-json").value;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => toast("Extension JSON copied", "ok")).catch(() => toast("Select and copy JSON manually", "wr"));
+          }
+        };
+      }
+    }
+
+    function openIdeMonthlyReportModal() {
+      const db = HynaDB.load();
+      const snap = HynaIdeEngine.computeAnalytics(db, "thisMonth", "", "");
+      const htmlRows = snap.rows.map(r => `
+        <tr>
+          <td><b>${esc(r.emp.name)}</b><br><span style="color:#5b6275;font-size:11px">${esc(r.emp.id)}</span></td>
+          <td>${esc(r.emp.designation || "Staff")}</td>
+          <td>${esc(r.ideName)}</td>
+          <td><b>${esc(HynaIdeEngine.formatDuration(r.monthActive))}</b></td>
+          <td>${esc(HynaIdeEngine.formatDuration(r.monthConn))}</td>
+          <td>${esc(HynaIdeEngine.formatDuration(r.avgDailyActive))}</td>
+          <td>${esc(r.sessions.length)}</td>
+        </tr>`).join("");
+      const box = $("#modal-box");
+      box.classList.remove("wide", "np-modal");
+      box.classList.add("ide-dark-modal");
+      box.innerHTML = `
+        <div class="hd">
+          <h2>Monthly IDE Working Hours Report (${esc(snap.bounds.monthStart.slice(0, 7))})</h2>
+          <button class="ide-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="ide-kpi-grid" style="margin-bottom:14px">
+          <div class="ide-kpi-card cyan"><small>Month Active Hours</small><b>${esc(HynaIdeEngine.formatDuration(snap.kpis.monthActiveSec))}</b><span>Timezone: ${esc(snap.tz)}</span></div>
+          <div class="ide-kpi-card"><small>Total Sessions</small><b>${esc(snap.kpis.totalSessions)}</b><span>This month</span></div>
+          <div class="ide-kpi-card"><small>Monthly Target</small><b>${esc(snap.settings.monthly_target_hours)}h</b><span>Per developer</span></div>
+        </div>
+        <div class="ide-table-wrap">
+          <table class="ide-table" style="min-width:680px">
+            <thead><tr><th>Employee</th><th>Designation</th><th>Primary IDE</th><th>Verified Active</th><th>Connection Span</th><th>Avg Daily</th><th>All Sessions</th></tr></thead>
+            <tbody>${htmlRows || `<tr><td colspan="7">No employees recorded</td></tr>`}</tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+          <button class="ide-btn cyan" id="ide-dl-report">Download HTML Report</button>
+          <button class="ide-btn" onclick="window.print()">Print Report</button>
+          <button class="ide-btn" onclick="closeModal()">Close</button>
+        </div>
+      `;
+      $("#modal-layer").classList.remove("hide");
+      $("#ide-dl-report").onclick = () => {
+        const docHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hyna Studio Monthly IDE Report</title><style>body{font-family:Inter,Arial,sans-serif;padding:28px;color:#0f172a}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;font-size:13px}th{background:#f1f5f9}</style></head><body><h1>Hyna Studio – Monthly IDE Working Hours (${esc(snap.bounds.monthStart.slice(0, 7))})</h1><p>Generated ${esc(new Date().toLocaleString())} (${esc(snap.tz)}) | Total Verified Active: <b>${esc(HynaIdeEngine.formatDuration(snap.kpis.monthActiveSec))}</b></p><table><thead><tr><th>Employee</th><th>Designation</th><th>Primary IDE</th><th>Verified Active</th><th>Connection Span</th><th>Avg Daily</th><th>Sessions</th></tr></thead><tbody>${htmlRows}</tbody></table></body></html>`;
+        const blob = new Blob([docHtml], { type: "text/html;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `hyna-ide-monthly-report-${snap.bounds.monthStart.slice(0, 7)}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast("Monthly HTML report downloaded", "ok");
+      };
+    }
+
+    function openIdeAuditLogsModal() {
+      const db = HynaDB.load();
+      const logs = Array.isArray(db.ide_audit_logs) ? db.ide_audit_logs : [];
+      const box = $("#modal-box");
+      box.classList.remove("wide", "np-modal");
+      box.classList.add("ide-dark-modal");
+      box.innerHTML = `
+        <div class="hd">
+          <h2>IDE Telemetry &amp; Privacy Audit Logs</h2>
+          <button class="ide-btn" onclick="closeModal()">✕</button>
+        </div>
+        <p class="ide-sub" style="margin-bottom:12px">Immutable record of token generation, configuration edits, session flags, privacy sanitization, and manual time correction approvals.</p>
+        <div style="max-height:420px;overflow-y:auto">
+          ${!logs.length ? `<div class="ide-empty-box"><b>No audit entries yet</b>Administrative actions and privacy guard blocks appear here.</div>` :
+          logs.slice(0, 80).map(l => `
+              <div class="ide-row-box">
+                <div>
+                  <span class="ide-tag">${esc(l.action)}</span>
+                  <div style="margin-top:4px;font-weight:600;color:#0f1230">${esc(l.details || l.target_id || "")}</div>
+                  <div class="ide-sub">By ${esc(l.actor_email || "CEO")} (${esc(l.actor_role || "ceo")})</div>
+                </div>
+                <div class="ide-sub">${esc(HynaIdeEngine.formatShortTime(l.created_at, HynaIdeEngine.resolveTimeZone(db)))}</div>
+              </div>`).join("")}
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:14px">
+          <button class="ide-btn" onclick="closeModal()">Close</button>
+        </div>
+      `;
+      $("#modal-layer").classList.remove("hide");
+    }
+
+    function openIdeManualCorrectionModal(preEmpId) {
+      const db = HynaDB.load();
+      const snap = HynaIdeEngine.computeAnalytics(db, ideUiState.filter, ideUiState.customStart, ideUiState.customEnd);
+      const emps = snap.rows.map(r => r.emp);
+      const todayKey = HynaIdeEngine.getDateKey(new Date().toISOString(), snap.tz);
+      const box = $("#modal-box");
+      box.classList.remove("wide", "np-modal");
+      box.classList.add("ide-dark-modal");
+      box.innerHTML = `
+        <div class="hd">
+          <h2>Submit Manual Time Correction</h2>
+          <button class="ide-btn" onclick="closeModal()">✕</button>
+        </div>
+        <p class="ide-sub" style="margin-bottom:12px">Corrections only adjust verified hours after explicit CEO/Admin approval.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field"><label>Employee</label><select id="ide-mc-emp">${emps.map(e => `<option value="${esc(e.id)}"${e.id === preEmpId ? " selected" : ""}>${esc(e.name)}</option>`).join("")}</select></div>
+          <div class="field"><label>Target Date</label><input id="ide-mc-date" type="date" value="${esc(todayKey)}"></div>
+          <div class="field"><label>Adjustment (minutes, +/-)</label><input id="ide-mc-mins" type="number" min="-720" max="720" value="30"></div>
+          <div class="field"><label>Project</label><select id="ide-mc-proj"><option value="">General</option>${(db.projects || []).map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select></div>
+        </div>
+        <div class="field"><label>Audit Reason</label><textarea id="ide-mc-reason" rows="3" placeholder="e.g. Offline architecture design / CI recovery"></textarea></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px">
+          <button class="ide-btn" onclick="closeModal()">Cancel</button>
+          <button class="ide-btn on" id="ide-mc-submit">Create Correction Request</button>
+        </div>
+      `;
+      $("#modal-layer").classList.remove("hide");
+      $("#ide-mc-submit").onclick = () => {
+        try {
+          const pSel = $("#ide-mc-proj");
+          const pOpt = pSel.options[pSel.selectedIndex];
+          HynaIdeEngine.submitTimeCorrection({
+            employee_id: $("#ide-mc-emp").value,
+            target_date: $("#ide-mc-date").value,
+            delta_minutes: $("#ide-mc-mins").value,
+            project_id: pSel.value || null,
+            project_name: pSel.value && pOpt ? pOpt.textContent : "General",
+            reason: $("#ide-mc-reason").value
+          }, HynaDB.resolveCurrentUser());
+          closeModal();
+          renderIdeIntegrationSection();
+          toast("Time correction queued for review", "ok");
+        } catch (err) {
+          toast(err.message || "Failed to submit correction", "er");
+        }
+      };
+    }
+
+    function openIdeEmployeeDetailModal(empId, tabName) {
+      ideUiState.detailEmpId = empId;
+      ideUiState.detailTab = tabName || "connection";
+      const db = HynaDB.load();
+      const snap = HynaIdeEngine.computeAnalytics(db, ideUiState.filter, ideUiState.customStart, ideUiState.customEnd);
+      const row = snap.rows.find(r => r.emp.id === empId);
+      if (!row) {
+        toast("Employee telemetry profile not found", "er");
+        return;
+      }
+      const tz = snap.tz;
+      const empEvents = (snap.events || []).filter(ev => ev.employee_id === empId).slice(0, 60);
+      const box = $("#modal-box");
+      box.classList.remove("wide", "np-modal");
+      box.classList.add("ide-dark-modal");
+
+      const tab = ideUiState.detailTab;
+      const conn = row.conn;
+      const devHtml = row.devices.length ? row.devices.map(d => `
+        <div class="ide-row-box">
+          <div>
+            <b>${esc(d.ide_name || "IDE")} · <code>${esc(d.device_identifier)}</code></b>
+            <div class="ide-sub">${esc(d.machine_label || "Workstation")} · ${esc(d.os_name || "OS")} · Last seen ${esc(HynaIdeEngine.formatShortTime(d.last_seen_at, tz))}</div>
+          </div>
+          <div>
+            ${d.is_revoked ? `<span class="ide-status-pill offline">Revoked</span>` : `<button class="ide-btn er ide-revoke-dev" data-dev="${esc(d.id)}">Revoke Device</button>`}
+          </div>
+        </div>`).join("") : `<div class="ide-empty-box"><b>No device installations registered</b>Pair this developer using an API token to register their workstation.</div>`;
+
+      const connTabHtml = `
+        <div class="ide-kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+          <div class="ide-kpi-card"><small>Connected IDE</small><b style="font-size:18px">${esc(row.ideName)}</b><span>${esc(row.workspaceName)}</span></div>
+          <div class="ide-kpi-card"><small>Device ID</small><b style="font-size:14px">${esc(conn && conn.device_id ? conn.device_id : "Not Registered")}</b><span>${esc(conn && conn.machine_label ? conn.machine_label : "—")}</span></div>
+          <div class="ide-kpi-card"><small>First Connection</small><b style="font-size:15px">${esc(conn ? HynaIdeEngine.formatShortTime(conn.first_connected_at, tz) : "—")}</b><span>Initial pair</span></div>
+          <div class="ide-kpi-card"><small>Last Heartbeat</small><b style="font-size:15px">${esc(conn ? HynaIdeEngine.formatShortTime(conn.last_heartbeat_at, tz) : "—")}</b><span>Last active: ${esc(conn ? HynaIdeEngine.formatShortTime(conn.last_active_at, tz) : "—")}</span></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+          ${getIdeStatusBadge(row.liveStatus)}
+          <span class="ide-tag">Token: ${esc(conn && conn.api_token ? conn.api_token.slice(0, 12) + "..." : "Unprovisioned")}</span>
+          <button class="ide-btn cyan" id="ide-detail-token-btn">${conn && conn.api_token ? "Open / Rotate Token" : "Issue Pairing Token"}</button>
+        </div>
+        <h3 style="font-size:14px;margin:10px 0 8px">Registered Devices</h3>
+        ${devHtml}
+        <h3 style="font-size:14px;margin:16px 0 8px">Connection &amp; Activity History</h3>
+        <div style="max-height:220px;overflow-y:auto">
+          ${!empEvents.length ? `<div class="ide-empty-box" style="padding:16px">No connection events recorded yet.</div>` : empEvents.map(ev => {
+        const meta = IDE_EVENT_LABELS[ev.event_type] || { label: ev.event_type, dot: "#13d4ff" };
+        return `<div class="ide-timeline-item"><span class="ide-status-dot" style="margin-top:5px;background:${meta.dot}"></span><div style="flex:1"><b>${esc(meta.label)}</b> · <span class="ide-sub">${esc(ev.ide_name || "")}</span><div class="ide-sub">${esc(ev.details || "")}</div></div><div class="ide-sub">${esc(HynaIdeEngine.formatShortTime(ev.occurred_at, tz))}</div></div>`;
+      }).join("")}
+        </div>`;
+
+      const hoursTabHtml = `
+        <div class="ide-kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr))">
+          <div class="ide-kpi-card cyan"><small>Today Verified</small><b>${esc(HynaIdeEngine.formatDuration(row.todayActive))}</b><span>Connection: ${esc(HynaIdeEngine.formatDuration(row.todayConn))}</span></div>
+          <div class="ide-kpi-card"><small>Weekly Working</small><b>${esc(HynaIdeEngine.formatDuration(row.weekActive))}</b><span>Target: ${esc(snap.settings.weekly_target_hours)}h</span></div>
+          <div class="ide-kpi-card"><small>Monthly Working</small><b>${esc(HynaIdeEngine.formatDuration(row.monthActive))}</b><span>Target: ${esc(snap.settings.monthly_target_hours)}h</span></div>
+          <div class="ide-kpi-card"><small>Total Accumulated</small><b>${esc(HynaIdeEngine.formatDuration(row.totalActive))}</b><span>Connection: ${esc(HynaIdeEngine.formatDuration(row.totalConn))}</span></div>
+          <div class="ide-kpi-card ok"><small>Avg Daily Hours</small><b>${esc(HynaIdeEngine.formatDuration(row.avgDailyActive))}</b><span>Across ${esc(row.byDate.length)} active day(s)</span></div>
+        </div>
+        <h3 style="font-size:14px;margin:10px 0 8px">Working Hours by Date</h3>
+        <div class="ide-table-wrap">
+          <table class="ide-table" style="min-width:560px">
+            <thead><tr><th>Date</th><th>Verified Active</th><th>Connection Duration</th><th>Sessions</th></tr></thead>
+            <tbody>
+              ${!row.byDate.length ? `<tr><td colspan="4">No daily working totals recorded yet.</td></tr>` : row.byDate.map(d => `
+                <tr>
+                  <td><b>${esc(d.date)}</b></td>
+                  <td style="color:#2f5bff;font-weight:700">${esc(HynaIdeEngine.formatDuration(d.activeSec))}</td>
+                  <td>${esc(HynaIdeEngine.formatDuration(d.connSec))}</td>
+                  <td>${esc(d.sessions)}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
+
+      const projTabHtml = `
+        <div class="ide-kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+          <div class="ide-kpi-card"><small>Assigned Project</small><b style="font-size:16px">${esc(row.currentProject)}</b><span>Active focus</span></div>
+          <div class="ide-kpi-card"><small>Assigned Task</small><b style="font-size:15px">${esc(row.currentTask)}</b><span>Current deliverable</span></div>
+          <div class="ide-kpi-card"><small>IDE Workspace</small><b style="font-size:15px">${esc(row.workspaceName)}</b><span>Folder basename only</span></div>
+          <div class="ide-kpi-card cyan"><small>Git Branch</small><b style="font-size:15px">${esc(row.gitBranch)}</b><span>${esc(row.activeSessionCount)} active session(s)</span></div>
+        </div>
+        <div class="ide-glass-card" style="margin:12px 0;padding:14px">
+          <b style="display:block;margin-bottom:8px;font-size:13px">Update Project &amp; Task Association</b>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <select id="ide-assoc-proj" class="ide-sel" style="flex:1;min-width:160px">
+              <option value="">-- Select Project --</option>
+              ${(db.projects || []).map(p => `<option value="${esc(p.id)}"${row.currentProject === p.name ? " selected" : ""}>${esc(p.name)}</option>`).join("")}
+            </select>
+            <input id="ide-assoc-task" class="ide-inp" style="flex:1;min-width:180px" placeholder="Assigned task title..." value="${esc(row.currentTask === "—" ? "" : row.currentTask)}">
+            <button class="ide-btn on" id="ide-assoc-save">Save Assignment</button>
+          </div>
+        </div>
+        <h3 style="font-size:14px;margin:12px 0 8px">Session History (${esc(row.sessions.length)})</h3>
+        <div class="ide-table-wrap">
+          <table class="ide-table" style="min-width:700px">
+            <thead><tr><th>Started</th><th>Ended</th><th>IDE</th><th>Project / Branch</th><th>Verified</th><th>Connection</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${!row.sessions.length ? `<tr><td colspan="8">No IDE sessions recorded yet.</td></tr>` : row.sessions.slice(0, 40).map(s => `
+                <tr>
+                  <td>${esc(HynaIdeEngine.formatShortTime(s.started_at, tz))}</td>
+                  <td>${esc(s.ended_at ? HynaIdeEngine.formatShortTime(s.ended_at, tz) : "Active")}</td>
+                  <td>${esc(s.ide_name)}</td>
+                  <td><b>${esc(s.project_name || "—")}</b><br><span class="ide-sub">${esc(s.git_branch || "—")}</span></td>
+                  <td style="color:#2f5bff;font-weight:700">${esc(HynaIdeEngine.formatDuration(s.active_seconds))}</td>
+                  <td>${esc(HynaIdeEngine.formatDuration(s.connection_seconds))}</td>
+                  <td>${s.status === "flagged" ? `<span class="ide-status-pill offline">Flagged</span>` : `<span class="ide-tag">${esc(s.status)}</span>`}</td>
+                  <td><button class="ide-btn ${s.status === "flagged" ? "ok" : "wr"} ide-flag-sess" data-sess="${esc(s.id)}">${s.status === "flagged" ? "Clear Flag" : "Flag"}</button></td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
+
+      box.innerHTML = `
+        <div class="hd">
+          <div>
+            <h2>${esc(row.emp.name)}</h2>
+            <div class="ide-sub">${esc(row.emp.id)} · ${esc(row.emp.designation || "Developer")} · ${esc(row.emp.email || "")}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            ${getIdeStatusBadge(row.liveStatus)}
+            <button class="ide-btn" onclick="closeModal()">✕</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px">
+          <button class="ide-btn ${tab === "connection" ? "on" : ""}" data-det-tab="connection">Connection &amp; History</button>
+          <button class="ide-btn ${tab === "hours" ? "on" : ""}" data-det-tab="hours">Working Hours</button>
+          <button class="ide-btn ${tab === "projects" ? "on" : ""}" data-det-tab="projects">Project Contribution &amp; Sessions</button>
+        </div>
+        <div>${tab === "hours" ? hoursTabHtml : tab === "projects" ? projTabHtml : connTabHtml}</div>
+      `;
+      $("#modal-layer").classList.remove("hide");
+
+      box.querySelectorAll("[data-det-tab]").forEach(btn => {
+        btn.onclick = () => openIdeEmployeeDetailModal(empId, btn.dataset.detTab);
+      });
+      const tokBtn = $("#ide-detail-token-btn");
+      if (tokBtn) tokBtn.onclick = () => openIdePairingModal(empId);
+      box.querySelectorAll(".ide-revoke-dev").forEach(btn => {
+        btn.onclick = () => {
+          try {
+            HynaIdeEngine.revokeDevice(btn.dataset.dev, HynaDB.resolveCurrentUser());
+            openIdeEmployeeDetailModal(empId, "connection");
+            renderIdeIntegrationSection();
+            toast("Device revoked & session disconnected", "ok");
+          } catch (err) { toast(err.message || "Revoke failed", "er"); }
+        };
+      });
+      box.querySelectorAll(".ide-flag-sess").forEach(btn => {
+        btn.onclick = () => {
+          try {
+            const dbNow = HynaDB.load();
+            const cur = (dbNow.ide_working_sessions || []).find(x => x.id === btn.dataset.sess);
+            const reason = cur && cur.status === "flagged" ? "" : "Flagged by CEO for unusual session duration review";
+            HynaIdeEngine.flagSession(btn.dataset.sess, reason, HynaDB.resolveCurrentUser());
+            openIdeEmployeeDetailModal(empId, "projects");
+            renderIdeIntegrationSection();
+            toast(reason ? "Session flagged for audit" : "Session flag cleared", "ok");
+          } catch (err) { toast(err.message || "Failed to update session", "er"); }
+        };
+      });
+      const assocSave = $("#ide-assoc-save");
+      if (assocSave) {
+        assocSave.onclick = () => {
+          try {
+            const dbNow = HynaDB.load();
+            HynaDB.assertAdmin(HynaDB.resolveCurrentUser());
+            const pSel = $("#ide-assoc-proj");
+            const pOpt = pSel.options[pSel.selectedIndex];
+            const pId = pSel.value || null;
+            const pName = pId && pOpt ? pOpt.textContent : "";
+            const tTitle = ($("#ide-assoc-task").value || "").trim();
+            dbNow.ide_project_task_associations = dbNow.ide_project_task_associations || [];
+            let assoc = dbNow.ide_project_task_associations.find(a => a.employee_id === empId);
+            if (!assoc) {
+              assoc = { id: uid("ipa"), employee_id: empId, workspace_name: row.workspaceName === "—" ? "" : row.workspaceName, project_id: pId, project_name: pName, task_id: null, task_title: tTitle, git_branch: row.gitBranch === "—" ? "" : row.gitBranch, updated_at: new Date().toISOString() };
+              dbNow.ide_project_task_associations.unshift(assoc);
+            } else {
+              assoc.project_id = pId; assoc.project_name = pName; assoc.task_title = tTitle; assoc.updated_at = new Date().toISOString();
+            }
+            const c = (dbNow.ide_connections || []).find(x => x.employee_id === empId);
+            if (c) { c.current_project_id = pId; c.current_project_name = pName; c.current_task_title = tTitle; }
+            HynaIdeEngine.logAudit(dbNow, HynaDB.resolveCurrentUser(), "ASSIGN_IDE_PROJECT_TASK", empId, `${pName || "None"} / ${tTitle || "None"}`);
+            HynaDB.save(dbNow);
+            openIdeEmployeeDetailModal(empId, "projects");
+            renderIdeIntegrationSection();
+            toast("Workspace project assignment updated", "ok");
+          } catch (err) { toast(err.message || "Assignment failed", "er"); }
+        };
+      }
+    }
+
+    function renderIdeIntegrationSection() {
+      const container = document.getElementById("v-ide");
+      if (!container) return;
+      const db = HynaDB.load();
+      const snap = HynaIdeEngine.computeAnalytics(db, ideUiState.filter, ideUiState.customStart, ideUiState.customEnd);
+      const schemaMissing = typeof HynaSupabase !== "undefined" && HynaSupabase.ideSchemaReady === false;
+      const metricKey = ideUiState.metricMode === "conn" ? "connSec" : "activeSec";
+
+      const q = (ideUiState.search || "").trim().toLowerCase();
+      const filteredRows = snap.rows.filter(r => {
+        if (ideUiState.status !== "all" && r.liveStatus !== ideUiState.status) return false;
+        if (ideUiState.ide !== "all" && r.ideName !== ideUiState.ide) return false;
+        if (!q) return true;
+        return [r.emp.name, r.emp.id, r.emp.designation, r.ideName, r.currentProject, r.currentTask, r.gitBranch]
+          .some(v => String(v || "").toLowerCase().includes(q));
+      });
+
+      const timelineEvents = (snap.events || []).filter(ev => {
+        if (ideUiState.timelineEmpId !== "all" && ev.employee_id !== ideUiState.timelineEmpId) return false;
+        if (ideUiState.timelineEvent !== "all" && ev.event_type !== ideUiState.timelineEvent) return false;
+        if (ideUiState.timelineDate && HynaIdeEngine.getDateKey(ev.occurred_at, snap.tz) !== ideUiState.timelineDate) return false;
+        return true;
+      });
+
+      const pendingCorrs = (snap.corrections || []).slice(0, 20);
+      const reviewSessions = (snap.allSessions || [])
+        .filter(s => s.status === "flagged" || Number(s.active_seconds || 0) > 12 * 3600 || s.status === "active")
+        .slice(0, 12);
+
+      const empChartItems = snap.charts.employees.slice(0, 6).map(r => ({
+        label: r.emp.name,
+        sec: metricKey === "connSec" ? r.rangeConn : r.rangeActive,
+        extra: r.ideName
+      }));
+      const ideChartItems = snap.charts.ides.map(i => ({
+        label: i.name,
+        sec: i.activeSec,
+        color: i.name === "Antigravity" ? "#0284c7" : i.name === "Cursor" ? "#6366f1" : "#2f5bff"
+      }));
+      const projChartItems = snap.charts.projects.map(p => ({
+        label: p.name,
+        sec: metricKey === "connSec" ? p.connSec : p.activeSec,
+        extra: `${p.sessions} sess`
+      }));
+
+      const dateFilterBtns = [
+        ["today", "Today"],
+        ["yesterday", "Yesterday"],
+        ["last7", "Last 7 Days"],
+        ["last30", "Last 30 Days"],
+        ["thisMonth", "This Month"],
+        ["custom", "Custom Range"]
+      ].map(([k, lbl]) => `<button class="ide-btn ${ideUiState.filter === k ? "on" : ""}" data-ide-range="${k}">${esc(lbl)}</button>`).join("");
+
+      container.innerHTML = `
+        <div class="ide-header">
+          <div>
+            <div class="ide-title-row">
+              <span class="ide-live-pill"><span class="ide-live-dot"></span>LIVE TELEMETRY ENGINE</span>
+              <span class="ide-privacy-pill">Metadata-Only Privacy Lock · Zero Code / Keystroke Capture</span>
+            </div>
+            <h1 style="margin-top:8px;font-size:24px;letter-spacing:-0.02em">Employee IDE Integration &amp; Working Hours</h1>
+            <p class="ide-sub">Real-time VS Code, Cursor &amp; Antigravity developer presence, active working duration vs connection time (${esc(snap.tz)}).</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="ide-btn cyan" id="ide-refresh-btn">↻ Refresh Live</button>
+            <button class="ide-btn cyan" id="ide-tokens-btn">🔑 IDE Pairing</button>
+            <button class="ide-btn" id="ide-cfg-btn">⚙ Configure</button>
+            <button class="ide-btn" id="ide-csv-btn">⬇ Export CSV</button>
+            <button class="ide-btn" id="ide-report-btn">📊 Monthly Report</button>
+            <button class="ide-btn" id="ide-audit-btn">🛡 Audit Logs</button>
+          </div>
+        </div>
+
+        ${schemaMissing ? `
+          <div class="ide-glass-card" style="margin-bottom:16px;border-color:#fde68a;background:#fffbeb;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <b style="color:#b45309">Supabase IDE Telemetry Tables Not Deployed Yet</b>
+              <div class="ide-sub">Run <code>office/supabase_ide_schema.sql</code> in Supabase SQL Editor to enable persistent cloud IDE monitoring across developers.</div>
+            </div>
+            <button class="ide-btn wr" id="ide-schema-help-btn">Copy Schema Path</button>
+          </div>` : ""}
+
+        <div class="ide-filter-bar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${dateFilterBtns}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            ${ideUiState.filter === "custom" ? `
+              <input type="date" id="ide-c-start" class="ide-inp" value="${esc(ideUiState.customStart || snap.bounds.start)}">
+              <span class="ide-sub">to</span>
+              <input type="date" id="ide-c-end" class="ide-inp" value="${esc(ideUiState.customEnd || snap.bounds.end)}">
+              <button class="ide-btn on" id="ide-c-apply">Apply</button>
+            ` : `<span class="ide-sub">Window: <b>${esc(snap.bounds.start)}</b> to <b>${esc(snap.bounds.end)}</b></span>`}
+          </div>
+        </div>
+
+        <div class="ide-kpi-grid">
+          <div class="ide-kpi-card"><small>Registered Employees</small><b>${esc(snap.kpis.totalRegistered)}</b><span>Engineering &amp; staff directory</span></div>
+          <div class="ide-kpi-card cyan"><small>Connected Employees</small><b>${esc(snap.kpis.connectedEmployees)}</b><span>Paired IDE integrations</span></div>
+          <div class="ide-kpi-card ok"><small>Online Developers</small><b>${esc(snap.kpis.onlineDevelopers)}</b><span>Actively coding right now</span></div>
+          <div class="ide-kpi-card wr"><small>Idle Employees</small><b>${esc(snap.kpis.idleEmployees)}</b><span>No activity &gt; ${esc(snap.settings.idle_timeout_seconds)}s</span></div>
+          <div class="ide-kpi-card mu"><small>Disconnected</small><b>${esc(snap.kpis.disconnectedEmployees)}</b><span>Offline alerts: ${esc(snap.kpis.offlineEmployees)}</span></div>
+          <div class="ide-kpi-card cyan"><small>Hours Today (Active)</small><b>${esc(HynaIdeEngine.formatDuration(snap.kpis.todayActiveSec))}</b><span>Conn: ${esc(HynaIdeEngine.formatDuration(snap.kpis.todayConnSec))}</span></div>
+          <div class="ide-kpi-card"><small>Hours This Week</small><b>${esc(HynaIdeEngine.formatDuration(snap.kpis.weekActiveSec))}</b><span>Verified working hours</span></div>
+          <div class="ide-kpi-card"><small>Hours This Month</small><b>${esc(HynaIdeEngine.formatDuration(snap.kpis.monthActiveSec))}</b><span>Target ${esc(snap.settings.monthly_target_hours)}h/dev</span></div>
+          <div class="ide-kpi-card"><small>Total IDE Sessions</small><b>${esc(snap.kpis.totalSessions)}</b><span>${esc(snap.kpis.allSessionsCount)} all-time stored</span></div>
+          <div class="ide-kpi-card"><small>Active Projects</small><b>${esc(snap.kpis.activeProjects)}</b><span>Tracking workspace time</span></div>
+        </div>
+
+        <div class="ide-glass-card">
+          <div class="ide-header" style="margin-bottom:10px">
+            <div>
+              <h2 style="font-size:17px">Live Employee IDE Connection Monitoring</h2>
+              <p class="ide-sub">Real-time presence, project context, and verified active vs connection duration per developer.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="ide-search-inp" class="ide-inp" style="min-width:220px" placeholder="Search name, IDE, project, task..." value="${esc(ideUiState.search)}">
+              <select id="ide-status-sel" class="ide-sel">
+                <option value="all"${ideUiState.status === "all" ? " selected" : ""}>All Status</option>
+                <option value="online"${ideUiState.status === "online" ? " selected" : ""}>Online (Green)</option>
+                <option value="idle"${ideUiState.status === "idle" ? " selected" : ""}>Idle (Yellow)</option>
+                <option value="offline"${ideUiState.status === "offline" ? " selected" : ""}>Offline (Red)</option>
+                <option value="disconnected"${ideUiState.status === "disconnected" ? " selected" : ""}>Disconnected (Grey)</option>
+              </select>
+              <select id="ide-type-sel" class="ide-sel">
+                <option value="all"${ideUiState.ide === "all" ? " selected" : ""}>All IDEs</option>
+                <option value="VS Code"${ideUiState.ide === "VS Code" ? " selected" : ""}>VS Code</option>
+                <option value="Cursor"${ideUiState.ide === "Cursor" ? " selected" : ""}>Cursor</option>
+                <option value="Antigravity"${ideUiState.ide === "Antigravity" ? " selected" : ""}>Antigravity</option>
+              </select>
+            </div>
+          </div>
+          <div class="ide-table-wrap">
+            <table class="ide-table">
+              <thead>
+                <tr>
+                  <th>Employee Name</th>
+                  <th>Employee ID</th>
+                  <th>Designation</th>
+                  <th>Connected IDE</th>
+                  <th>Connection Status</th>
+                  <th>Current Project</th>
+                  <th>Current Task</th>
+                  <th>Hours Today</th>
+                  <th>Hours Week</th>
+                  <th>Hours Month</th>
+                  <th>Last Heartbeat</th>
+                  <th>Last Active Time</th>
+                  <th>Connection Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${!filteredRows.length ? `<tr><td colspan="14"><div class="ide-empty-box"><b>No matching employee IDE records</b>Issue pairing tokens and connect VS Code, Cursor, or Antigravity using <code>office/hyna-ide-extension</code>.</div></td></tr>` :
+          filteredRows.map(r => `
+                    <tr>
+                      <td><b>${esc(r.emp.name)}</b><br><span class="ide-sub">${esc(r.emp.email || "")}</span></td>
+                      <td><code>${esc(r.emp.id)}</code></td>
+                      <td>${esc(r.emp.designation || "Developer")}</td>
+                      <td><span class="ide-tag">${esc(r.ideName)}</span></td>
+                      <td>${getIdeStatusBadge(r.liveStatus)}</td>
+                      <td>${esc(r.currentProject)}</td>
+                      <td>${esc(r.currentTask)}${r.gitBranch && r.gitBranch !== "—" ? `<br><span class="ide-sub">⎇ ${esc(r.gitBranch)}</span>` : ""}</td>
+                      <td><b style="color:#2f5bff">${esc(HynaIdeEngine.formatDuration(r.todayActive))}</b><br><span class="ide-sub">Conn ${esc(HynaIdeEngine.formatDuration(r.todayConn))}</span></td>
+                      <td>${esc(HynaIdeEngine.formatDuration(r.weekActive))}</td>
+                      <td>${esc(HynaIdeEngine.formatDuration(r.monthActive))}</td>
+                      <td>${esc(r.conn ? HynaIdeEngine.formatShortTime(r.conn.last_heartbeat_at, snap.tz) : "—")}</td>
+                      <td>${esc(r.conn ? HynaIdeEngine.formatShortTime(r.conn.last_active_at, snap.tz) : "—")}</td>
+                      <td>${esc(r.conn ? HynaIdeEngine.formatShortTime(r.conn.first_connected_at || r.conn.last_connected_at, snap.tz) : "—")}</td>
+                      <td>
+                        <div style="display:flex;gap:6px">
+                          <button class="ide-btn cyan ide-act-view" data-emp="${esc(r.emp.id)}">View Details</button>
+                          <button class="ide-btn ide-act-hist" data-emp="${esc(r.emp.id)}">History</button>
+                          <button class="ide-btn ide-act-tok" data-emp="${esc(r.emp.id)}">Token</button>
+                        </div>
+                      </td>
+                    </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2 style="font-size:18px">Working Hours Analytics</h2>
+            <p class="ide-sub">Verified active coding hours separated cleanly from idle / open connection duration.</p>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="ide-btn ${ideUiState.metricMode === "active" ? "on" : ""}" data-ide-metric="active">Verified Active Hours</button>
+            <button class="ide-btn ${ideUiState.metricMode === "conn" ? "on" : ""}" data-ide-metric="conn">Connection Duration</button>
+          </div>
+        </div>
+
+        <div class="ide-charts-grid">
+          <div class="ide-glass-card"><h3 style="font-size:14.5px;margin-bottom:8px">Daily Working Hours</h3>${buildBarChartSvg(snap.charts.daily, { metricKey, targetSec: snap.settings.daily_target_hours * 3600 })}</div>
+          <div class="ide-glass-card"><h3 style="font-size:14.5px;margin-bottom:8px">Weekly Working Hours</h3>${buildBarChartSvg(snap.charts.weekly, { metricKey, targetSec: snap.settings.weekly_target_hours * 3600 })}</div>
+          <div class="ide-glass-card"><h3 style="font-size:14.5px;margin-bottom:8px">Monthly Working Hours</h3>${buildBarChartSvg(snap.charts.monthly, { metricKey })}</div>
+          <div class="ide-glass-card"><h3 style="font-size:14.5px;margin-bottom:10px">Employee-wise Working Hours Comparison</h3>${buildHorizontalDist(empChartItems, "No employee hours in range")}</div>
+          <div class="ide-glass-card"><h3 style="font-size:14.5px;margin-bottom:10px">IDE-wise Usage Statistics</h3>${buildHorizontalDist(ideChartItems, "No IDE client telemetry yet")}</div>
+          <div class="ide-glass-card"><h3 style="font-size:14.5px;margin-bottom:10px">Project-wise Working Contribution</h3>${buildHorizontalDist(projChartItems, "No project hours logged")}</div>
+        </div>
+
+        <div class="ide-ops-grid">
+          <div class="ide-glass-card">
+            <div class="ide-header" style="margin-bottom:10px">
+              <div>
+                <h3 style="font-size:15.5px">Employee Activity Timeline</h3>
+                <p class="ide-sub">Chronological IDE lifecycle &amp; state transitions.</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <select id="ide-tl-emp" class="ide-sel">
+                  <option value="all">All Employees</option>
+                  ${snap.rows.map(r => `<option value="${esc(r.emp.id)}"${ideUiState.timelineEmpId === r.emp.id ? " selected" : ""}>${esc(r.emp.name)}</option>`).join("")}
+                </select>
+                <input id="ide-tl-date" type="date" class="ide-inp" value="${esc(ideUiState.timelineDate)}">
+                <select id="ide-tl-ev" class="ide-sel">
+                  <option value="all">All Events</option>
+                  ${Object.keys(IDE_EVENT_LABELS).map(k => `<option value="${esc(k)}"${ideUiState.timelineEvent === k ? " selected" : ""}>${esc(IDE_EVENT_LABELS[k].label)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div style="max-height:360px;overflow-y:auto">
+              ${!timelineEvents.length ? `<div class="ide-empty-box"><b>No matching timeline events</b>Real IDE connects, idle transitions, project switches, and disconnects appear chronologically.</div>` :
+          timelineEvents.slice(0, 60).map(ev => {
+            const meta = IDE_EVENT_LABELS[ev.event_type] || { label: ev.event_type, dot: "#13d4ff" };
+            return `
+                    <div class="ide-timeline-item">
+                      <span class="ide-status-dot" style="margin-top:5px;background:${meta.dot}"></span>
+                      <div style="flex:1">
+                        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                          <b>${esc(meta.label)}</b>
+                          <span class="ide-tag">${esc(ev.ide_name || "IDE")}</span>
+                          <span style="color:#2f5bff;font-weight:600;font-size:12px">${esc(ev.employee_name || ev.employee_id)}</span>
+                        </div>
+                        <div class="ide-sub" style="margin-top:2px">${esc(ev.project_name || "")}${ev.task_title ? ` · ${esc(ev.task_title)}` : ""}${ev.details ? ` — ${esc(ev.details)}` : ""}</div>
+                      </div>
+                      <div class="ide-sub" style="white-space:nowrap">${esc(HynaIdeEngine.formatShortTime(ev.occurred_at, snap.tz))}</div>
+                    </div>`;
+          }).join("")}
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="ide-glass-card">
+              <div class="ide-header" style="margin-bottom:10px">
+                <div>
+                  <h3 style="font-size:15.5px">Manual Time Corrections</h3>
+                  <p class="ide-sub">CEO / Admin review queue for verified time adjustments.</p>
+                </div>
+                <button class="ide-btn cyan" id="ide-add-corr-btn">+ Add Correction</button>
+              </div>
+              <div style="max-height:200px;overflow-y:auto">
+                ${!pendingCorrs.length ? `<div class="ide-empty-box" style="padding:16px">No manual time correction requests queued.</div>` :
+          pendingCorrs.map(c => `
+                    <div class="ide-row-box">
+                      <div>
+                        <b>${esc(c.employee_name || c.employee_id)}</b> · <span style="color:#2f5bff;font-weight:700">${c.delta_minutes >= 0 ? "+" : ""}${esc(c.delta_minutes)}m</span> <span class="ide-sub">(${esc(c.target_date)})</span>
+                        <div class="ide-sub">${esc(c.project_name || "General")} — ${esc(c.reason || "")}</div>
+                      </div>
+                      <div style="display:flex;gap:6px;align-items:center">
+                        ${c.status === "Pending" ? `
+                          <button class="ide-btn ok ide-corr-act" data-corr="${esc(c.id)}" data-dec="Approved">Approve</button>
+                          <button class="ide-btn er ide-corr-act" data-corr="${esc(c.id)}" data-dec="Rejected">Reject</button>
+                        ` : `<span class="ide-status-pill ${c.status === "Approved" ? "online" : "offline"}">${esc(c.status)}</span>`}
+                      </div>
+                    </div>`).join("")}
+              </div>
+            </div>
+
+            <div class="ide-glass-card">
+              <div class="ide-header" style="margin-bottom:10px">
+                <div>
+                  <h3 style="font-size:15.5px">Session Verification &amp; Flagged Anomalies</h3>
+                  <p class="ide-sub">Flag unusual durations (&gt;12h) or active sessions for compliance review.</p>
+                </div>
+              </div>
+              <div style="max-height:200px;overflow-y:auto">
+                ${!reviewSessions.length ? `<div class="ide-empty-box" style="padding:16px">No active or flagged anomaly sessions right now.</div>` :
+          reviewSessions.map(s => `
+                    <div class="ide-row-box">
+                      <div>
+                        <b>${esc(s.employee_name || s.employee_id)}</b> · <span class="ide-tag">${esc(s.ide_name)}</span>
+                        <div class="ide-sub">${esc(s.project_name || "Workspace")} · Active ${esc(HynaIdeEngine.formatDuration(s.active_seconds))} · ${esc(HynaIdeEngine.formatShortTime(s.started_at, snap.tz))}</div>
+                        ${s.flag_reason ? `<div style="color:#b91c1c;font-size:11.5px;margin-top:2px">Flag: ${esc(s.flag_reason)}</div>` : ""}
+                      </div>
+                      <button class="ide-btn ${s.status === "flagged" ? "ok" : "wr"} ide-sess-flag" data-sess="${esc(s.id)}">${s.status === "flagged" ? "Unflag" : "Flag Unusual"}</button>
+                    </div>`).join("")}
+              </div>
+            </div>
+
+            <div class="ide-glass-card" style="background:#f0fdf4;border-color:#bbf7d0">
+              <b style="color:#166534;font-size:13.5px">Privacy &amp; Security Architecture Enforced</b>
+              <p class="ide-sub" style="margin-top:4px;color:#15803d">Hyna IDE Telemetry strictly accepts connection state, active/idle timestamps, workspace folder name, git branch name, project/task tags, and device identifier. Payloads containing source code, file contents, keystrokes, screenshots, clipboard data, terminal history, browsing history, or AI prompts are automatically stripped and logged.</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind filter, chart metric, timeline, and action handlers safely
+      container.querySelectorAll("[data-ide-range]").forEach(btn => {
+        btn.onclick = () => {
+          ideUiState.filter = btn.dataset.ideRange;
+          renderIdeIntegrationSection();
+        };
+      });
+      const cApply = $("#ide-c-apply");
+      if (cApply) {
+        cApply.onclick = () => {
+          ideUiState.customStart = $("#ide-c-start").value;
+          ideUiState.customEnd = $("#ide-c-end").value;
+          renderIdeIntegrationSection();
+        };
+      }
+      container.querySelectorAll("[data-ide-metric]").forEach(btn => {
+        btn.onclick = () => {
+          ideUiState.metricMode = btn.dataset.ideMetric;
+          renderIdeIntegrationSection();
+        };
+      });
+      const sInp = $("#ide-search-inp");
+      if (sInp) {
+        sInp.oninput = () => {
+          const pos = sInp.selectionStart;
+          ideUiState.search = sInp.value;
+          renderIdeIntegrationSection();
+          const re = $("#ide-search-inp");
+          if (re) { re.focus(); try { re.setSelectionRange(pos, pos); } catch (e) { } }
+        };
+      }
+      const stSel = $("#ide-status-sel");
+      if (stSel) stSel.onchange = () => { ideUiState.status = stSel.value; renderIdeIntegrationSection(); };
+      const idSel = $("#ide-type-sel");
+      if (idSel) idSel.onchange = () => { ideUiState.ide = idSel.value; renderIdeIntegrationSection(); };
+
+      const tlEmp = $("#ide-tl-emp");
+      if (tlEmp) tlEmp.onchange = () => { ideUiState.timelineEmpId = tlEmp.value; renderIdeIntegrationSection(); };
+      const tlDate = $("#ide-tl-date");
+      if (tlDate) tlDate.onchange = () => { ideUiState.timelineDate = tlDate.value; renderIdeIntegrationSection(); };
+      const tlEv = $("#ide-tl-ev");
+      if (tlEv) tlEv.onchange = () => { ideUiState.timelineEvent = tlEv.value; renderIdeIntegrationSection(); };
+
+      const schemaHelp = $("#ide-schema-help-btn");
+      if (schemaHelp) schemaHelp.onclick = triggerIdeSchemaSqlCopy;
+      $("#ide-refresh-btn").onclick = () => {
+        if (typeof HynaSupabase !== "undefined" && typeof HynaSupabase.refreshIdeData === "function") {
+          HynaSupabase.refreshIdeData().then(() => { renderIdeIntegrationSection(); toast("Live IDE telemetry synced", "ok"); });
+        } else {
+          renderIdeIntegrationSection();
+          toast("Telemetry refreshed", "ok");
+        }
+      };
+      $("#ide-tokens-btn").onclick = () => openIdePairingModal();
+      $("#ide-cfg-btn").onclick = openIdeSettingsModal;
+      $("#ide-csv-btn").onclick = downloadIdeCsvReport;
+      $("#ide-report-btn").onclick = openIdeMonthlyReportModal;
+      $("#ide-audit-btn").onclick = openIdeAuditLogsModal;
+      $("#ide-add-corr-btn").onclick = () => openIdeManualCorrectionModal();
+
+      container.querySelectorAll(".ide-act-view").forEach(b => { b.onclick = () => openIdeEmployeeDetailModal(b.dataset.emp, "connection"); });
+      container.querySelectorAll(".ide-act-hist").forEach(b => { b.onclick = () => openIdeEmployeeDetailModal(b.dataset.emp, "projects"); });
+      container.querySelectorAll(".ide-act-tok").forEach(b => { b.onclick = () => openIdePairingModal(b.dataset.emp); });
+
+      container.querySelectorAll(".ide-corr-act").forEach(b => {
+        b.onclick = () => {
+          try {
+            HynaIdeEngine.reviewTimeCorrection(b.dataset.corr, b.dataset.dec, "", HynaDB.resolveCurrentUser());
+            renderIdeIntegrationSection();
+            toast(`Correction ${b.dataset.dec}`, "ok");
+          } catch (err) { toast(err.message || "Review failed", "er"); }
+        };
+      });
+
+      container.querySelectorAll(".ide-sess-flag").forEach(b => {
+        b.onclick = () => {
+          try {
+            const dbNow = HynaDB.load();
+            const cur = (dbNow.ide_working_sessions || []).find(x => x.id === b.dataset.sess);
+            const reason = cur && cur.status === "flagged" ? "" : "Flagged by Admin for working hour verification";
+            HynaIdeEngine.flagSession(b.dataset.sess, reason, HynaDB.resolveCurrentUser());
+            renderIdeIntegrationSection();
+            toast(reason ? "Session flagged" : "Flag cleared", "ok");
+          } catch (err) { toast(err.message || "Update failed", "er"); }
+        };
+      });
+    }
+
     /* Clean State: Empty Production Store synced with persistent DB */
     // Format: [Initials, Full Name, Role, Department, Email, Joined, Badge, AnnualCTC, MonthlyBase, IsPaid]
     const E = [];
@@ -7325,7 +9736,6 @@
                     ${projectsList.slice(0, 3).map(p => {
           const pct = Math.min(100, Math.max(0, Number(p.progress) || 0));
           return `
-                        <div class="adm-proj-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:#eaf0fa;cursor:pointer" onclick="go('projects','Projects')">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:#f7f9ff;cursor:pointer" onclick="go('projects','Projects')">
                           <span style="font-weight:600;font-size:13.5px;color:#0f1230">${esc(p.name)}</span>
                           <span class="tag" style="font-size:10px">${pct}% • ${esc(p.status || 'Active')}</span>
@@ -7403,7 +9813,7 @@
       }
     }
 
-    const known = ["dashboard", "projects", "employees", "attendance", "leaves", "payroll"];
+    const known = ["dashboard", "projects", "employees", "attendance", "leaves", "ide", "payroll"];
 
     $("#nav").innerHTML = adminNavSections.map(sec => {
       const header = sec.label
@@ -7425,6 +9835,7 @@
         files: "Files & Workspace Documents",
         meeting: "Meetings & Schedule",
         message: "Team Messages",
+        team: "Team Directory",
         department: "Department Directory",
         performance: "Performance & XP",
         helpdesk: "Helpdesk & Leave Queue",
@@ -8666,6 +11077,65 @@
         return;
       }
 
+      if (k === "team") {
+        const employees = Array.isArray(db.employees) ? db.employees : [];
+        root.innerHTML = `
+          <div class="hd">
+            <div>
+              <h1>${esc(pageTitle)}</h1>
+              <div class="sub">Complete team directory — click any employee card to view their details saved in Settings.</div>
+            </div>
+            <span class="tag">${employees.length} Team Member${employees.length === 1 ? "" : "s"}</span>
+          </div>
+          ${employees.length ? `
+            <div class="team-grid">
+              ${employees.map(emp => {
+                const prof = HynaDB.getEmployeeProfile(db, emp);
+                const hasPhoto = HynaDB.isSafeImageDataUrl(prof.photoDataUrl);
+                const initials = (prof.fullName || emp.name || "TM").split(/\s+/).map(w => w[0]).join("").toUpperCase().slice(0, 2);
+                const projCount = (db.project_members || []).filter(pm => pm.employee_id === emp.id).length;
+                const empXp = typeof HynaDB.computeXP === "function" ? HynaDB.computeXP(db, emp.id) : 0;
+                const skillList = String(prof.skills || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 3);
+                return `
+                  <div class="team-card" onclick="openAdminTeamMemberModal('${esc(emp.id)}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAdminTeamMemberModal('${esc(emp.id)}');}">
+                    <div class="team-card-top">
+                      <div class="team-avatar-sq" style="background:${emp.avatarBg || '#eef2ff'};color:${emp.avatarColor || '#4f46e5'}">
+                        ${hasPhoto ? `<img src="${prof.photoDataUrl}" alt="${esc(prof.fullName)}">` : esc(initials)}
+                      </div>
+                      <div style="flex:1;min-width:0">
+                        <div style="display:flex;align-items:center;gap:6px;min-width:0">
+                          <span class="team-card-name">${esc(prof.fullName)}</span>
+                          <span class="team-verified" title="Verified Team Member">✓</span>
+                        </div>
+                        <div class="team-card-role">${esc(prof.designation || "Employee")} · ${esc(prof.department || "Engineering")}</div>
+                        <div class="team-card-xp">
+                          <span style="color:#f59e0b">★</span>
+                          <span>${empXp} XP</span>
+                          <span class="team-xp-muted">(${projCount} project${projCount === 1 ? "" : "s"})</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="team-card-foot">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0">
+                        ${skillList.length ? skillList.map(sk => `<span class="team-skill-pill">${esc(sk)}</span>`).join("") : `<span class="team-skill-pill">${esc(prof.location || prof.department || "Staff")}</span>`}
+                      </div>
+                      <span class="team-view-pill">View Profile →</span>
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>
+          ` : `
+            <div class="card">
+              <div class="empty">
+                <b>No team members found</b>
+                Add employees inside the Employees directory to populate the Team page.
+              </div>
+            </div>
+          `}
+        `;
+        return;
+      }
+
       if (k === "settings") {
         renderSettingsWorkspace(root, pageTitle);
         return;
@@ -8677,6 +11147,73 @@
           <div class="sub">Module configured and ready in HynaStudio Admin Console.</div>
           <button class="pill p" style="margin-top:16px" onclick="go('dashboard','Dashboard')">Return to Dashboard</button>
         </div>`;
+    }
+
+    function openAdminTeamMemberModal(empId) {
+      const db = HynaDB.load();
+      const emp = (db.employees || []).find(e => e.id === empId);
+      if (!emp) { toast("Team member profile not found"); return; }
+      const p = HynaDB.getEmployeeProfile(db, emp);
+      const hasPhoto = HynaDB.isSafeImageDataUrl(p.photoDataUrl);
+      const initials = (p.fullName || "TM").split(/\s+/).map(w => w[0]).join("").toUpperCase().slice(0, 2);
+      const skills = String(p.skills || "").split(",").map(s => s.trim()).filter(Boolean);
+      const projCount = (db.project_members || []).filter(pm => pm.employee_id === emp.id).length;
+      const empXp = typeof HynaDB.computeXP === "function" ? HynaDB.computeXP(db, emp.id) : 0;
+      const box = $("#modal-box");
+      if (!box) return;
+      box.classList.add("wide");
+      box.innerHTML = `
+        <div class="hd">
+          <h2>Team Member Profile</h2>
+          <button class="pill" onclick="closeModal()">✕</button>
+        </div>
+        <div class="team-card-top" style="margin-bottom:16px">
+          <div class="team-avatar-sq" style="width:82px;height:82px;font-size:26px;background:${emp.avatarBg || '#eef2ff'};color:${emp.avatarColor || '#4f46e5'}">
+            ${hasPhoto ? `<img src="${p.photoDataUrl}" alt="${esc(p.fullName)}">` : esc(initials)}
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="font-size:20px;font-weight:800;color:#0f1230">${esc(p.fullName)}</span>
+              <span class="team-verified">✓</span>
+              <span class="tag">${esc(p.department || "Engineering")}</span>
+            </div>
+            <div class="team-card-role" style="font-size:13.5px;margin-top:3px">${esc(p.designation || "Employee")} • <span style="color:#f59e0b">★</span> <span style="color:#0f1230;font-weight:700">${empXp} XP</span> (${projCount} project${projCount === 1 ? "" : "s"})</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              ${p.email ? `<span class="team-skill-pill">✉ ${esc(p.email)}</span>` : ""}
+              ${p.phone ? `<span class="team-skill-pill">☎ ${esc(p.phone)}</span>` : ""}
+              ${p.location ? `<span class="team-skill-pill">📍 ${esc(p.location)}</span>` : ""}
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+          <div class="card" style="padding:14px 16px">
+            <div style="font-weight:800;font-size:13px;margin-bottom:6px;color:var(--tx)">About / Bio</div>
+            <div class="sub" style="line-height:1.6">${p.bio ? esc(p.bio) : "Not yet added in Settings."}</div>
+            <div style="font-weight:800;font-size:13px;margin:14px 0 6px;color:var(--tx)">Education</div>
+            <div class="sub" style="line-height:1.6">
+              ${(p.degree || p.institution) ? `<b>${esc(p.degree || "")}</b>${p.institution ? ` · ${esc(p.institution)}` : ""}${p.batchYear ? ` (${esc(p.batchYear)})` : ""}${p.academicStatus ? ` • ${esc(p.academicStatus)}` : ""}` : "Not yet added in Settings."}
+            </div>
+          </div>
+          <div class="card" style="padding:14px 16px">
+            <div style="font-weight:800;font-size:13px;margin-bottom:8px;color:var(--tx)">Skills &amp; Expertise</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+              ${skills.length ? skills.map(sk => `<span class="team-skill-pill">${esc(sk)}</span>`).join("") : `<span class="sub">No skills entered yet.</span>`}
+            </div>
+            <div style="font-weight:800;font-size:13px;margin-bottom:6px;color:var(--tx)">Experience &amp; Certifications</div>
+            <div class="sub" style="line-height:1.6">${p.experience ? esc(p.experience) : "No prior experience notes."}${p.certifications ? `<br><b>Certifications:</b> ${esc(p.certifications)}` : ""}</div>
+            ${(HynaDB.isValidHttpUrl(p.linkedin) || HynaDB.isValidHttpUrl(p.github) || HynaDB.isValidHttpUrl(p.portfolio)) ? `
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                ${HynaDB.isValidHttpUrl(p.linkedin) ? `<a class="pill" href="${esc(p.linkedin)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">LinkedIn ↗</a>` : ""}
+                ${HynaDB.isValidHttpUrl(p.github) ? `<a class="pill" href="${esc(p.github)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">GitHub ↗</a>` : ""}
+                ${HynaDB.isValidHttpUrl(p.portfolio) ? `<a class="pill" href="${esc(p.portfolio)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Portfolio ↗</a>` : ""}
+              </div>` : ""}
+          </div>
+        </div>
+        <div class="top" style="margin-top:16px;justify-content:flex-end">
+          <button class="pill" onclick="closeModal()">Close</button>
+        </div>
+      `;
+      $("#modal-layer").classList.remove("hide");
     }
 
     /* ============================================================
@@ -8742,7 +11279,7 @@
         if (sfAv) sfAv.src = avatarSrc;
         if (sideNmEl) {
           const shortName = profile.fullName || "Vignesh V L";
-          sideNmEl.innerHTML = `${esc(shortName)} <small id="side-role-label" style="font-size:10px;color:var(--ac);font-weight:700">${esc(profile.designation || "Founder & CEO")}</small>`;
+          sideNmEl.innerHTML = `${esc(shortName)} <small id="side-role-label" style="font-size:10px;color:#000000;font-weight:700">${esc(profile.designation || "Founder & CEO")}</small>`;
         }
       } else {
         if (tbN && actor.name) tbN.textContent = actor.name;
@@ -9897,6 +12434,13 @@
         renderLeavesSection();
       }
 
+      if (id === "ide" && typeof renderIdeIntegrationSection === "function") {
+        renderIdeIntegrationSection();
+        if (typeof startIdePolling === "function") startIdePolling();
+      } else if (typeof stopIdePolling === "function") {
+        stopIdePolling();
+      }
+
       // On mobile screens, automatically close the left sidebar drawer upon navigation
       if (window.innerWidth <= 900) {
         toggleMobileSidebar(false);
@@ -9935,6 +12479,7 @@
       if (box) {
         box.classList.remove("wide");
         box.classList.remove("np-modal");
+        box.classList.remove("ide-dark-modal");
       }
     }
 
@@ -13703,6 +16248,7 @@ Chief Executive Officer | HynaStudio`;
           else if (curTab === "projects" && typeof renderProjectsSection === "function") renderProjectsSection();
           else if (curTab === "attendance" && typeof renderAttendance === "function") renderAttendance();
           else if (curTab === "leaves" && typeof renderLeavesSection === "function") renderLeavesSection();
+          else if (curTab === "ide" && typeof renderIdeIntegrationSection === "function") renderIdeIntegrationSection();
           else if (typeof renderAdminModule === "function") renderAdminModule(curTab, curTab);
         },
         onError: (msg) => {
