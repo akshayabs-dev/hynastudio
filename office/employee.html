@@ -1215,6 +1215,15 @@
       box-shadow: 0 0 14px rgba(35, 133, 88, 0.6);
     }
 
+    .swipe-track-container.ok {
+      background: #4c9569;
+    }
+
+    .swipe-track-container.ok .swipe-knob {
+      background: #43825a;
+      color: #ffffff;
+    }
+
     /* Only enable bottom sheet slide up on mobile screen viewports (<= 900px) */
     @media (min-width: 901px) {
       .swipe-sheet-overlay {
@@ -4751,26 +4760,7 @@
     function onDashboardAttendanceClick() {
       const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
       if (actor && !HynaDB.isAdmin(actor)) {
-        try {
-          if (typeof HynaDB !== "undefined") {
-            const db = HynaDB.load();
-            let employee = db.employees.find(e => e.id === actor.id || (e.email && e.email.toLowerCase() === (actor.email || "").toLowerCase()));
-            if (!employee) {
-              employee = HynaDB.upsertEmployee({
-                name: actor.name || "Employee",
-                email: actor.email || "employee@hynastudio.com",
-                designation: actor.designation || "Staff",
-                department: actor.department || "Operations"
-              });
-            }
-            HynaDB.recordAttendance(employee.id);
-          }
-          try { renderAttendance(); } catch (e) {}
-          try { initDashboardView(); } catch (e) {}
-          setTimeout(() => showAttendanceDoneOverlay(), 800);
-        } catch (err) {
-          toast(err.message);
-        }
+        openVerifyAttendanceSwipe();
       } else {
         go('attendance', 'Attendance');
       }
@@ -8861,9 +8851,11 @@ Chief Executive Officer | HynaStudio`;
     }
 
     function resetSwipeKnob() {
+      const track = $("#swipe-track");
       const knob = $("#swipe-knob");
       const fill = $("#swipe-track-fill");
       const label = $("#swipe-track-label");
+      if (track) track.classList.remove("ok");
       knob.style.transform = `translateX(0px)`;
       knob.classList.remove("success");
       knob.innerHTML = "→";
@@ -8897,8 +8889,9 @@ Chief Executive Officer | HynaStudio`;
         label.style.opacity = "0";
         knob.classList.add("success");
         knob.innerHTML = "✓";
+        track.classList.add("ok");
 
-        const delayMs = activeSwipeMode === "attendance" ? 250 : 350;
+        const delayMs = activeSwipeMode === "attendance" ? 800 : 350;
         setTimeout(() => {
           const mode = activeSwipeMode;
           if (typeof activeSwipeCallback === "function") {
