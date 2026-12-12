@@ -32,6 +32,7 @@
     html,
     body {
       background: #ebf0f9;
+      background: #ffffff;
     }
 
     #hyna-entry-splash {
@@ -109,6 +110,7 @@
       position: relative;
       z-index: 1;
       background: linear-gradient(145deg, #f2f6fe 0%, #e8eef8 100%);
+      background: #ffffff;
     }
   </style>
   <link rel="preload" as="image" href="/office/assets/hyna_logo.jpg">
@@ -120,6 +122,8 @@
     :root {
       --bg: #ebf0f9;
       --card-bg: #f1f5fc;
+      --bg: #ffffff;
+      --card-bg: #ffffff;
       --tx: #0f1230;
       --mu: #5b6275;
       --ac: #2f5bff;
@@ -133,6 +137,12 @@
       --o: -7px -7px 16px rgba(255, 255, 255, 0.94), 8px 8px 18px rgba(174, 190, 218, 0.45);
       --os: -4px -4px 10px rgba(255, 255, 255, 0.92), 5px 5px 12px rgba(174, 190, 218, 0.38);
       --i: inset 4px 4px 9px rgba(174, 190, 218, 0.44), inset -4px -4px 9px rgba(255, 255, 255, 0.92);
+      --border: #eaedf5;
+      --sh1: rgba(30, 40, 90, 0.08);
+      --sh2: rgba(255, 255, 255, 0.96);
+      --o: 0 4px 18px rgba(30, 40, 90, 0.08);
+      --os: 0 2px 10px rgba(30, 40, 90, 0.06);
+      --i: inset 2px 2px 6px rgba(30, 40, 90, 0.05), inset -2px -2px 6px rgba(255, 255, 255, 0.9);
       --side-w: 232px;
     }
 
@@ -4695,6 +4705,8 @@
       border: 1px solid rgba(255, 255, 255, 0.88);
       background: #e9eff9;
       box-shadow: inset 3px 3px 7px rgba(174, 190, 218, 0.42), inset -3px -3px 7px rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      background: #f8faff;
       color: var(--tx);
       padding: 9px 14px;
       font: inherit;
@@ -4702,10 +4714,13 @@
       font-weight: 600;
       outline: 0;
       cursor: pointer;
+      transition: border-color .15s, box-shadow .15s;
     }
 
     .lv-select:focus {
       box-shadow: inset 3px 3px 7px rgba(174, 190, 218, 0.42), inset -3px -3px 7px rgba(255, 255, 255, 0.92), 0 0 0 2px rgba(47, 91, 255, 0.18);
+      border-color: var(--ac);
+      box-shadow: 0 0 0 3px rgba(47, 91, 255, 0.12);
     }
 
     .lv-active-strip {
@@ -4730,6 +4745,7 @@
       padding: 6px 12px;
       border-radius: 999px;
       background: linear-gradient(145deg, #fff8ed 0%, #fef0d6 100%);
+      background: #fff8ed;
       border: 1px solid rgba(245, 158, 11, 0.28);
       color: #92400e;
       font-size: 12px;
@@ -4739,6 +4755,7 @@
 
     .lv-away-chip.upcoming {
       background: linear-gradient(145deg, #f0f5ff 0%, #e4ecff 100%);
+      background: #f0f5ff;
       border-color: rgba(47, 91, 255, 0.22);
       color: #1e40af;
     }
@@ -4749,6 +4766,7 @@
       border-radius: 999px;
       background: #e6edf8;
       box-shadow: inset 2px 2px 4px rgba(174, 190, 218, 0.48), inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+      background: #e2e8f0;
       overflow: hidden;
       margin-top: 5px;
     }
@@ -5124,16 +5142,21 @@
           <div class="hd">
             <div>
               <h1 id="lv-page-title">Leave Management &amp; Monitoring</h1>
-              <div class="sub" id="lv-page-sub">Monitor employee leave availability, track active &amp; upcoming absences, and adjudicate team leave requests.</div>
+              <div class="sub" id="lv-page-sub">Monitor employee leave availability, track active &amp; upcoming
+                absences, and adjudicate team leave requests.</div>
             </div>
             <button class="pill p" id="btn-apply-leave" onclick="openLeaveModal()">+ Log / Apply Leave</button>
           </div>
 
           <div class="grid g4-lv" style="margin:20px 0" id="leave-kpis">
-            <div class="card stat"><small>ON LEAVE TODAY</small><b class="wr" id="lv-active-count">0</b><span class="sub">Employees away today</span></div>
-            <div class="card stat"><small>PENDING APPROVALS</small><b class="wr" id="lv-pending-count">0</b><span class="sub">Awaiting executive review</span></div>
-            <div class="card stat"><small>APPROVED REQUESTS</small><b class="ok" id="lv-approved-count">0</b><span class="sub">Granted this cycle</span></div>
-            <div class="card stat"><small>STAFF AVAILABILITY</small><b id="lv-balance-stat">100%</b><span class="sub">Team availability today</span></div>
+            <div class="card stat"><small>ON LEAVE TODAY</small><b class="wr" id="lv-active-count">0</b><span
+                class="sub">Employees away today</span></div>
+            <div class="card stat"><small>PENDING APPROVALS</small><b class="wr" id="lv-pending-count">0</b><span
+                class="sub">Awaiting executive review</span></div>
+            <div class="card stat"><small>APPROVED REQUESTS</small><b class="ok" id="lv-approved-count">0</b><span
+                class="sub">Granted this cycle</span></div>
+            <div class="card stat"><small>STAFF AVAILABILITY</small><b id="lv-balance-stat">100%</b><span
+                class="sub">Team availability today</span></div>
           </div>
 
           <div id="lv-active-banner" class="card hide" style="margin-bottom:20px;padding:16px 20px"></div>
@@ -5142,13 +5165,15 @@
             <div class="hd" style="margin-bottom:8px">
               <div>
                 <h2>Employee Leave Monitor</h2>
-                <div class="sub">Track annual quota (18 days), active absences, pending approvals, and latest leave window for each team member.</div>
+                <div class="sub">Track annual quota (18 days), active absences, pending approvals, and latest leave
+                  window for each team member.</div>
               </div>
               <span class="tag" id="lv-monitor-count-tag">0 Employees</span>
             </div>
 
             <div class="lv-toolbar">
-              <input id="lv-search" class="search" placeholder="Search employee, email, department, or leave reason…" oninput="setLeaveSearchQuery(this.value)" style="max-width:340px;margin:0">
+              <input id="lv-search" class="search" placeholder="Search employee, email, department, or leave reason…"
+                oninput="setLeaveSearchQuery(this.value)" style="max-width:340px;margin:0">
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
                 <select id="lv-dept-filter" class="lv-select" onchange="setLeaveDeptFilter(this.value)">
                   <option value="all">All Departments</option>
@@ -5197,8 +5222,8 @@
                   onclick="filterLeaveRequests('Approved', this)">Approved</button>
                 <button class="pill" data-lv-filter="Rejected"
                   onclick="filterLeaveRequests('Rejected', this)">Rejected</button>
-                <button class="pill" data-lv-filter="ActiveToday"
-                  onclick="filterLeaveRequests('ActiveToday', this)">On Leave Today</button>
+                <button class="pill" data-lv-filter="ActiveToday" onclick="filterLeaveRequests('ActiveToday', this)">On
+                  Leave Today</button>
               </div>
             </div>
             <div id="leaves-list" style="margin-top:14px"></div>
@@ -7301,6 +7326,7 @@
           const pct = Math.min(100, Math.max(0, Number(p.progress) || 0));
           return `
                         <div class="adm-proj-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:#eaf0fa;cursor:pointer" onclick="go('projects','Projects')">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:#f7f9ff;cursor:pointer" onclick="go('projects','Projects')">
                           <span style="font-weight:600;font-size:13.5px;color:#0f1230">${esc(p.name)}</span>
                           <span class="tag" style="font-size:10px">${pct}% • ${esc(p.status || 'Active')}</span>
                         </div>`;
@@ -12284,6 +12310,7 @@ Chief Executive Officer | HynaStudio`;
           return `
                     <tr style="border-bottom:1px solid var(--border);transition:background .12s" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">
                       <td style="padding:12px 16px;text-align:center"><input type="checkbox" class="ws-mod-row-cb" data-module-id="${esc(t.id)}" ${selectedModuleIds.has(t.id) ? 'checked' : ''} onchange="toggleSelectModuleRow('${p.id}', '${t.id}', this.checked)"></td>
+... [truncated for diff preview]
                       <td style="padding:12px 16px;font-weight:800;color:#7c3aed;font-size:12px;cursor:pointer" onclick="openProjectWorkspace('${p.id}'); switchWorkspaceTab('board');">${esc(t.id)}</td>
                       <td style="padding:12px 16px;font-weight:700;font-size:13px;color:var(--tx)">
                         <div>${esc(t.summary)}</div>
