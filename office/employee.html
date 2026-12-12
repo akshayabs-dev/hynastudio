@@ -2697,6 +2697,98 @@
       border-color: var(--ac);
       background: #ffffff;
     }
+
+    /* Split Messages View (White Theme) */
+    .adm-msg-shell {
+      background: #ffffff;
+      border: 1px solid #e6eaf4;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(30, 40, 90, 0.05);
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      height: calc(100vh - 135px);
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 820px) {
+      .adm-msg-shell {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 560px;
+      }
+    }
+
+    .adm-msg-side {
+      background: #fafbfe;
+      border-right: 1px solid #eaedf5;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .adm-msg-chan {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .adm-msg-chan:hover {
+      background: #f1f5f9;
+      color: #0f1230;
+    }
+
+    .adm-msg-chan.active {
+      background: #eef2ff;
+      color: #2f5bff;
+    }
+
+    .adm-msg-main {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      min-width: 0;
+      height: 100%;
+    }
+
+    .adm-msg-feed {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .adm-msg-composer {
+      border-top: 1px solid #eaedf5;
+      padding: 12px 18px 14px;
+      background: #ffffff;
+    }
+
+    .adm-msg-inputbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8faff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
   </style>
 </head>
 
@@ -5033,11 +5125,51 @@
 
       if (k === "team") {
         const emps = Array.isArray(db.employees) ? db.employees : [];
+        const ceoRaw = (db.ceo_profile && typeof db.ceo_profile === "object") ? db.ceo_profile : {};
+        const ceoName = (ceoRaw.fullName || "Vignesh V L").trim();
+        const ceoDes = (ceoRaw.designation || "Founder & CEO").trim();
+        const ceoEmail = (ceoRaw.email || "ceo@hynastudio.com").trim().toLowerCase();
+        const ceoSkills = []
+          .concat(Array.isArray(ceoRaw.technicalSkills) ? ceoRaw.technicalSkills : [])
+          .concat(Array.isArray(ceoRaw.leadershipSkills) ? ceoRaw.leadershipSkills : [])
+          .filter(Boolean);
+        const ceoCard = {
+          isCeo: true,
+          id: "__ceo__",
+          avatarBg: "#eef2ff",
+          avatarColor: "#4f46e5",
+          prof: {
+            fullName: ceoName,
+            designation: ceoDes,
+            department: "Executive",
+            email: ceoEmail,
+            location: ceoRaw.location || "",
+            photoDataUrl: ceoRaw.photoDataUrl || "",
+            skills: ceoSkills.length ? ceoSkills.join(", ") : "Leadership, Product R&D, Cloud & DevOps"
+          },
+          projCount: (db.projects || []).length,
+          xp: 0
+        };
+        const hasCeoInEmps = emps.some(e => {
+          const em = (e.email || "").trim().toLowerCase();
+          return e.id === "ceo" || em === ceoEmail || em === "ceo@hynastudio.com" || em === "vigneshvelappan73051@gmail.com";
+        });
+        const allCards = (hasCeoInEmps ? [] : [ceoCard]).concat(emps.map(emp => ({
+          isCeo: false,
+          id: emp.id,
+          avatarBg: emp.avatarBg || "#fde8d7",
+          avatarColor: emp.avatarColor || "#0f1230",
+          emp,
+          prof: HynaDB.getEmployeeProfile(db, emp),
+          projCount: (db.project_members || []).filter(pm => pm.employee_id === emp.id).length,
+          xp: typeof HynaDB.computeXP === "function" ? HynaDB.computeXP(db, emp.id) : 0
+        })));
+
         const q = (window._hynaTeamSearch || "").trim().toLowerCase();
         const deptFilter = window._hynaTeamDept || "All";
-        const depts = Array.from(new Set(emps.map(e => (e.department || "Engineering").trim()).filter(Boolean)));
-        const filtered = emps.filter(emp => {
-          const prof = HynaDB.getEmployeeProfile(db, emp);
+        const depts = Array.from(new Set(allCards.map(c => (c.prof.department || "Engineering").trim()).filter(Boolean)));
+        const filtered = allCards.filter(card => {
+          const prof = card.prof;
           const dMatch = deptFilter === "All" || (prof.department || "Engineering").toLowerCase() === deptFilter.toLowerCase();
           if (!dMatch) return false;
           if (!q) return true;
@@ -5052,13 +5184,13 @@
               <div class="sub">All Hyna Studio team members — click any profile card to view details saved in Settings.</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <span class="tag">${emps.length} Member${emps.length === 1 ? "" : "s"}</span>
+              <span class="tag">${allCards.length} Member${allCards.length === 1 ? "" : "s"}</span>
               <button class="pill p" onclick="go('settings','Setting')">Edit My Profile</button>
             </div>
           </div>
 
           <div class="card" style="padding:12px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-            <input id="team-search-inp" class="search" style="flex:1;min-width:220px;margin:0" placeholder="Search team by name, role, department, or skill..." value="${esc(window._hynaTeamSearch || "")}">
+            <input id="team-search-inp" class="search" style="flex:1;min-width:220px;margin:0" placeholder="Search team by name, role, or skill..." value="${esc(window._hynaTeamSearch || "")}">
             <select id="team-dept-sel" style="padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;font:inherit;font-size:13px;color:var(--tx)">
               <option value="All">All Departments</option>
               ${depts.map(d => `<option value="${esc(d)}"${deptFilter === d ? " selected" : ""}>${esc(d)}</option>`).join("")}
@@ -5067,18 +5199,16 @@
 
           ${!filtered.length ? `<div class="card empty"><b>No team members found</b>Registered employees will appear here automatically.</div>` : `
             <div class="team-grid" id="team-cards-grid">
-              ${filtered.map(emp => {
-                const prof = HynaDB.getEmployeeProfile(db, emp);
-                const hasPhoto = HynaDB.isSafeImageDataUrl(prof.photoDataUrl);
-                const projCount = (db.project_members || []).filter(pm => pm.employee_id === emp.id).length;
-                const empXp = typeof HynaDB.computeXP === "function" ? HynaDB.computeXP(db, emp.id) : 0;
+              ${filtered.map(card => {
+                const prof = card.prof;
+                const hasPhoto = Boolean(prof.photoDataUrl) && HynaDB.isSafeImageDataUrl(prof.photoDataUrl);
                 const skillList = String(prof.skills || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 3);
                 const initials = (prof.fullName || "TM").split(/\s+/).map(w => w[0]).join("").toUpperCase().slice(0, 2);
-                const isMe = emp.id === actor.id || (actor.email && emp.email && emp.email.toLowerCase() === actor.email.toLowerCase());
+                const isMe = !card.isCeo && (card.id === actor.id || (actor.email && prof.email && prof.email.toLowerCase() === actor.email.toLowerCase()));
                 return `
-                  <div class="team-card" data-team-emp="${esc(emp.id)}" role="button" tabindex="0">
+                  <div class="team-card" data-team-emp="${esc(card.id)}" role="button" tabindex="0">
                     <div class="team-card-top">
-                      <div class="team-avatar-sq" style="background:${emp.avatarBg || '#fde8d7'};color:${emp.avatarColor || '#0f1230'}">
+                      <div class="team-avatar-sq" style="background:${card.avatarBg};color:${card.avatarColor}">
                         ${hasPhoto ? `<img src="${prof.photoDataUrl}" alt="${esc(prof.fullName)}">` : esc(initials)}
                       </div>
                       <div style="min-width:0;flex:1">
@@ -5087,13 +5217,13 @@
                             <span class="team-card-name">${esc(prof.fullName)}</span>
                             <span class="team-verified" title="Verified Team Member">✓</span>
                           </div>
-                          ${isMe ? `<span class="tag ok" style="font-size:10px;padding:2px 8px">You</span>` : ""}
+                          ${isMe ? `<span class="tag ok" style="font-size:10px;padding:2px 8px">You</span>` : (card.isCeo ? `<span class="tag" style="font-size:10px;padding:2px 8px">CEO</span>` : "")}
                         </div>
-                        <div class="team-card-role">${esc(prof.designation || "Employee")} · ${esc(prof.department || "Engineering")}</div>
+                        <div class="team-card-role">${esc(prof.designation || "Employee")}</div>
                         <div class="team-card-xp">
                           <span style="color:#f59e0b">★</span>
-                          <span>${empXp} XP</span>
-                          <span class="team-xp-muted">(${projCount} project${projCount === 1 ? "" : "s"})</span>
+                          <span>${card.xp} XP</span>
+                          <span class="team-xp-muted">(${card.projCount} project${card.projCount === 1 ? "" : "s"})</span>
                         </div>
                       </div>
                     </div>
@@ -5366,38 +5496,169 @@
       if (k === "message") {
         let msgs = [];
         try { msgs = JSON.parse(localStorage.getItem('hyna_admin_messages') || '[]'); } catch (e) { }
+        const emps = db.employees || [];
+        const ceoProf = (db.ceo_profile && typeof db.ceo_profile === "object") ? db.ceo_profile : {};
+        const ceoChatName = ceoProf.fullName || "Vignesh V L";
+        const dmContacts = [{ id: "ceo", name: ceoChatName, designation: ceoProf.designation || "Founder & CEO", email: ceoProf.email || "ceo@hynastudio.com", avatarBg: "#eef2ff", avatarColor: "#2f5bff" }]
+          .concat(emps.filter(e => e.id !== actor.id && (!actor.email || (e.email || "").toLowerCase() !== actor.email.toLowerCase())));
+        const activeChan = window._hynaActiveChatChannel || "globe";
+        const dmTarget = activeChan.startsWith("dm:") ? dmContacts.find(e => e.id === activeChan.slice(3)) : null;
+        const chanTitle = dmTarget ? dmTarget.name : "Globe Chat";
+        const chanSub = dmTarget ? (dmTarget.designation || dmTarget.email || "Direct workspace message") : "All workspace members";
+
+        const threadMsgs = msgs.filter(m => {
+          const ch = m.channel || "globe";
+          return ch === activeChan;
+        });
+
+        const globeSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+        const clipSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>`;
+        const smileSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+        const sendSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+
         root.innerHTML = `
-          <div class="hd">
-            <div>
-              <h1>${esc(pageTitle)}</h1>
-              <div class="sub">Team updates and internal workspace messages.</div>
-            </div>
-          </div>
-          <div class="card">
-            <div style="display:flex;gap:10px;margin-bottom:16px">
-              <input id="emp-msg-input" class="search" style="max-width:100%" placeholder="Write a message to the team…">
-              <button class="pill p" id="emp-msg-send">Send</button>
-            </div>
-            ${msgs.length ? msgs.map(m => `
-              <div class="row" style="margin-top:0;margin-bottom:10px">
-                <div class="gr">
-                  <div>${esc(m.text)}</div>
-                  <div class="sub">${esc(m.from || 'Team')} • ${esc(m.at || '')}</div>
+          <div class="adm-msg-shell">
+            <aside class="adm-msg-side">
+              <div style="font-size:15.5px;font-weight:800;color:#0f1230;padding:4px 8px 14px">Messages</div>
+
+              <div style="font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#64748b;padding:4px 8px 6px">PUBLIC</div>
+              <button type="button" class="adm-msg-chan ${activeChan === 'globe' ? 'active' : ''}" data-chat-chan="globe">
+                ${globeSvg}
+                <span>Globe Chat</span>
+              </button>
+
+              <div style="font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#64748b;padding:14px 8px 6px">DIRECT MESSAGES</div>
+              ${dmContacts.map(e => {
+                const key = "dm:" + e.id;
+                const init = (e.name || "U").split(" ").map(p => p[0]).join("").slice(0, 2).toUpperCase();
+                return `
+                  <button type="button" class="adm-msg-chan ${activeChan === key ? 'active' : ''}" data-chat-chan="${esc(key)}">
+                    <span style="width:24px;height:24px;border-radius:50%;background:${e.avatarBg || '#eef2ff'};color:${e.avatarColor || '#2f5bff'};font-size:10px;font-weight:800;display:grid;place-items:center;flex-shrink:0">${esc(init)}</span>
+                    <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.name)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </aside>
+
+            <section class="adm-msg-main">
+              <div style="display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #eaedf5;background:#ffffff">
+                <div style="width:32px;height:32px;border-radius:10px;background:#eef2ff;color:#2f5bff;display:grid;place-items:center;flex-shrink:0">
+                  ${globeSvg}
+                </div>
+                <div>
+                  <div style="font-size:14.5px;font-weight:800;color:#0f1230">${esc(chanTitle)}</div>
+                  <div class="sub" style="font-size:11.5px">${esc(chanSub)}</div>
                 </div>
               </div>
-            `).join('') : `<div class="empty"><b>No messages yet</b>Send a message above to start the team thread.</div>`}
-          </div>`;
-        const sendBtn = document.getElementById('emp-msg-send');
-        const inp = document.getElementById('emp-msg-input');
-        if (sendBtn && inp) sendBtn.onclick = () => {
-          const text = (inp.value || '').trim();
-          if (!text) return;
-          msgs.unshift({ id: uid("msg"), channel: "globe", sender: actor.name || "Employee", text, from: actor.name || "Employee", at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+
+              <div class="adm-msg-feed" id="emp-msg-feed">
+                ${threadMsgs.length ? threadMsgs.map(m => `
+                  <div style="display:flex;align-items:flex-start;gap:10px;max-width:78%">
+                    <div style="width:30px;height:30px;border-radius:50%;background:#eef2ff;color:#2f5bff;display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0">
+                      ${esc((m.sender || m.from || 'U')[0].toUpperCase())}
+                    </div>
+                    <div style="background:#f8faff;border:1px solid #e6eaf4;border-radius:14px;padding:10px 14px">
+                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+                        <strong style="font-size:12.5px;color:#0f1230">${esc(m.sender || m.from || 'Team')}</strong>
+                        <span class="sub" style="font-size:11px">${esc(m.at || '')}</span>
+                      </div>
+                      <div style="font-size:13.5px;color:#1e293b;white-space:pre-wrap;line-height:1.45">${esc(m.text)}</div>
+                      ${m.attachment ? `<div style="margin-top:6px;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:8px;background:#eef2ff;color:#2f5bff;font-size:11.5px;font-weight:700">${clipSvg} ${esc(m.attachment)}</div>` : ''}
+                    </div>
+                  </div>
+                `).join("") : `
+                  <div style="margin:auto;text-align:center;color:#64748b;font-size:13.5px;font-weight:500">
+                    No messages yet. Say hello! 👋
+                  </div>
+                `}
+              </div>
+
+              <div class="adm-msg-composer">
+                <div id="emp-msg-emoji-bar" style="display:none;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+                  ${['👋', '👍', '🎉', '🚀', '✅', '💡'].map(em => `<button type="button" class="pill" data-msg-emoji="${em}" style="padding:4px 10px;font-size:14px">${em}</button>`).join("")}
+                </div>
+                <div class="adm-msg-inputbar">
+                  <label for="emp-msg-file-inp" title="Attach file" style="color:#64748b;cursor:pointer;display:grid;place-items:center">${clipSvg}</label>
+                  <input id="emp-msg-file-inp" type="file" style="display:none">
+                  <textarea id="emp-msg-input" rows="1" placeholder="Message ${esc(chanTitle)}..." style="flex:1;border:none;outline:none;background:transparent;font:inherit;font-size:13.5px;color:#0f1230;resize:none;line-height:1.4;max-height:90px"></textarea>
+                  <button type="button" id="emp-msg-emoji-toggle" title="Insert emoji" style="background:none;border:none;color:#64748b;cursor:pointer;display:grid;place-items:center">${smileSvg}</button>
+                  <button type="button" id="emp-msg-send" title="Send message" style="background:#2f5bff;border:none;color:#ffffff;width:32px;height:32px;border-radius:9px;cursor:pointer;display:grid;place-items:center">${sendSvg}</button>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#64748b;padding:7px 2px 0">
+                  <span>Press <strong>Enter</strong> to send, <strong>Shift + Enter</strong> for newline</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#10b981"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block"></span>Live synchronized</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+
+        let pendingAttachment = "";
+        const sendCurrentMessage = () => {
+          const inpEl = document.getElementById("emp-msg-input");
+          const text = (inpEl ? inpEl.value : "").trim();
+          if (!text && !pendingAttachment) return;
+          const senderName = (actor && actor.name) || sessionStorage.getItem('hyna_user_name') || 'Employee';
+          msgs.push({
+            id: uid("msg"),
+            channel: activeChan,
+            sender: senderName,
+            from: senderName,
+            text: text || `Attached ${pendingAttachment}`,
+            attachment: pendingAttachment || "",
+            at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          });
           localStorage.setItem('hyna_admin_messages', JSON.stringify(msgs));
           if (typeof HynaSupabase !== "undefined") HynaSupabase.syncMessages(msgs);
           renderEmployeeModule('message', 'Message');
-          toast('Message sent');
+          const restoredInp = document.getElementById("emp-msg-input");
+          if (restoredInp) restoredInp.focus();
         };
+
+        document.querySelectorAll("[data-chat-chan]").forEach(btn => {
+          btn.onclick = () => {
+            window._hynaActiveChatChannel = btn.getAttribute("data-chat-chan") || "globe";
+            renderEmployeeModule('message', 'Message');
+          };
+        });
+
+        const sendBtn = document.getElementById('emp-msg-send');
+        const inp = document.getElementById('emp-msg-input');
+        if (sendBtn) sendBtn.onclick = sendCurrentMessage;
+        if (inp) inp.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter' && !ev.shiftKey) {
+            ev.preventDefault();
+            sendCurrentMessage();
+          }
+        });
+
+        const emojiToggle = document.getElementById("emp-msg-emoji-toggle");
+        const emojiBar = document.getElementById("emp-msg-emoji-bar");
+        if (emojiToggle && emojiBar) {
+          emojiToggle.onclick = () => {
+            emojiBar.style.display = emojiBar.style.display === "flex" ? "none" : "flex";
+          };
+        }
+        document.querySelectorAll("[data-msg-emoji]").forEach(eb => {
+          eb.onclick = () => {
+            if (inp) {
+              inp.value = (inp.value || "") + eb.getAttribute("data-msg-emoji");
+              inp.focus();
+            }
+          };
+        });
+
+        const msgFileInp = document.getElementById("emp-msg-file-inp");
+        if (msgFileInp) msgFileInp.onchange = ev => {
+          const f = ev.target.files && ev.target.files[0];
+          if (f) {
+            pendingAttachment = f.name;
+            sendCurrentMessage();
+          }
+        };
+
+        const feedEl = document.getElementById("emp-msg-feed");
+        if (feedEl) feedEl.scrollTop = feedEl.scrollHeight;
         return;
       }
 
@@ -5473,67 +5734,12 @@
         const myProf = HynaDB.getEmployeeProfile(db, empRec || actor);
         const profPhotoValid = HynaDB.isSafeImageDataUrl(myProf.photoDataUrl);
         const profInitials = (myProf.fullName || "EM").split(/\s+/).map(w => w[0]).join("").toUpperCase().slice(0, 2);
-        const ideCfg = db.ide_settings || { idle_timeout_seconds: 300, offline_timeout_seconds: 600, timezone: "Asia/Kolkata" };
-        const myConns = (db.ide_connections || []).filter(c => c.employee_id === myEmpId);
-        myConns.sort((a, b) => Date.parse(b.last_heartbeat_at || b.updated_at || 0) - Date.parse(a.last_heartbeat_at || a.updated_at || 0));
-        const myConn = myConns[0] || null;
-        const nowMs = Date.now();
-        let myStatus = "Disconnected";
-        let myStatusTag = "";
-        if (myConn && myConn.status !== "disconnected") {
-          const hbMs = myConn.last_heartbeat_at ? Date.parse(myConn.last_heartbeat_at) : 0;
-          const idleSec = Number(ideCfg.idle_timeout_seconds) || 300;
-          const offSec = Number(ideCfg.offline_timeout_seconds) || 600;
-          if (!hbMs || isNaN(hbMs)) {
-            myStatus = "Offline";
-            myStatusTag = "er";
-          } else {
-            const ageSec = Math.max(0, (nowMs - hbMs) / 1000);
-            if (ageSec > offSec) {
-              myStatus = "Offline";
-              myStatusTag = "er";
-            } else if (myConn.activity_state === "idle" || ageSec > idleSec) {
-              myStatus = "Idle";
-              myStatusTag = "wr";
-            } else {
-              myStatus = "Online · Working";
-              myStatusTag = "ok";
-            }
-          }
-        }
-        const todayIso = new Date().toISOString().slice(0, 10);
-        const mySessions = (db.ide_working_sessions || []).filter(s => s.employee_id === myEmpId);
-        let todayActiveSec = 0, todayConnSec = 0;
-        mySessions.forEach(s => {
-          if (String(s.started_at || "").slice(0, 10) === todayIso) {
-            todayActiveSec += Number(s.active_seconds || 0);
-            todayConnSec += Number(s.connection_seconds || s.active_seconds || 0);
-          }
-        });
-        const myCorrections = (db.ide_time_corrections || []).filter(c => c.employee_id === myEmpId);
-        myCorrections.filter(c => c.status === "Approved" && String(c.target_date || "").slice(0, 10) === todayIso)
-          .forEach(c => { todayActiveSec = Math.max(0, todayActiveSec + Math.round((Number(c.delta_minutes) || 0) * 60)); });
-        const fmtDur = sec => {
-          const s = Math.max(0, Math.round(sec || 0));
-          const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
-          return h > 0 ? `${h}h ${m}m` : `${m}m`;
-        };
-        const supaUrl = (typeof HynaSupabase !== "undefined" && HynaSupabase.url) ? HynaSupabase.url : "https://dswfycotgaqcxmzhvfkg.supabase.co";
-        const supaKey = (typeof HynaSupabase !== "undefined" && HynaSupabase.anonKey) ? HynaSupabase.anonKey : "";
-        const extSnippet = myConn && myConn.api_token ? JSON.stringify({
-          "hynaIde.supabaseUrl": supaUrl,
-          "hynaIde.supabaseAnonKey": supaKey,
-          "hynaIde.employeeId": myEmpId,
-          "hynaIde.apiToken": myConn.api_token,
-          "hynaIde.heartbeatIntervalSeconds": 60,
-          "hynaIde.idleTimeoutSeconds": Number(ideCfg.idle_timeout_seconds) || 300
-        }, null, 2) : "";
 
         root.innerHTML = `
           <div class="hd">
             <div>
               <h1>${esc(pageTitle)}</h1>
-              <div class="sub">Personal profile details, workspace shift policy, and self-service IDE pairing.</div>
+              <div class="sub">Personal profile details and workspace shift policy.</div>
             </div>
           </div>
           <div class="card">
@@ -5611,139 +5817,7 @@
             <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px">
               <button type="button" class="pill p" id="emp-prof-save-btn">Save Profile Details</button>
             </div>
-          </div>
-
-          <div class="card" style="margin-top:16px">
-            <div class="row" style="margin-top:0;margin-bottom:12px">
-              <div class="gr">
-                <div style="font-weight:700;font-size:15px">My IDE Integration (VS Code / Cursor / Antigravity)</div>
-                <div class="sub">Your personal metadata-only coding presence &amp; verified hours today.</div>
-              </div>
-              <span class="tag ${myStatusTag}">${esc(myStatus)}</span>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px">
-              <div style="padding:12px;border-radius:12px;background:#f8fbff;border:1px solid #e2ecfb">
-                <div class="sub">Connected IDE</div>
-                <b>${esc(myConn ? myConn.ide_name : "Not Paired")}</b>
-              </div>
-              <div style="padding:12px;border-radius:12px;background:#f8fbff;border:1px solid #e2ecfb">
-                <div class="sub">Workspace / Branch</div>
-                <b>${esc((myConn && myConn.workspace_name) || "—")}</b>
-                <div class="sub">${esc((myConn && myConn.git_branch) || "—")}</div>
-              </div>
-              <div style="padding:12px;border-radius:12px;background:#f8fbff;border:1px solid #e2ecfb">
-                <div class="sub">Verified Working Today</div>
-                <b>${esc(fmtDur(todayActiveSec))}</b>
-                <div class="sub">Conn: ${esc(fmtDur(todayConnSec))}</div>
-              </div>
-              <div style="padding:12px;border-radius:12px;background:#f8fbff;border:1px solid #e2ecfb">
-                <div class="sub">Last Heartbeat</div>
-                <b>${esc(myConn && myConn.last_heartbeat_at ? new Date(myConn.last_heartbeat_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—")}</b>
-              </div>
-            </div>
-            ${myConn && myConn.api_token ? `
-              <div style="padding:12px;border-radius:12px;background:#f8fbff;border:1px solid #dbe8fb;margin-bottom:12px">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                  <div>
-                    <div style="font-weight:600;font-size:13px">Personal Extension Config (<code>settings.json</code>)</div>
-                    <div class="sub">Token: <span id="emp-ide-tok-mask">••••••••••••${esc(myConn.api_token.slice(-6))}</span></div>
-                  </div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap">
-                    <button class="pill" id="emp-ide-tok-toggle">Reveal Config</button>
-                    <button class="pill p" id="emp-ide-tok-copy">Copy IDE Settings</button>
-                  </div>
-                </div>
-                <pre id="emp-ide-cfg-pre" class="hide" style="margin-top:10px;padding:10px;border-radius:10px;background:#0f172a;color:#e2e8f0;font-size:11.5px;overflow-x:auto">${esc(extSnippet)}</pre>
-              </div>
-            ` : `<div class="sub" style="margin-bottom:12px">No IDE pairing token provisioned yet. Ask CEO / Admin to generate your personal token under <b>IDE Integration</b>.</div>`}
-            <div class="sub" style="padding:10px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;margin-bottom:12px">
-              <b>Privacy Guarantee:</b> Only connection timestamps, active/idle state, workspace basename, git branch name, and project tags are recorded. Source code, file contents, keystrokes, screenshots, clipboard data, terminal history, and AI chats are never collected.
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px">
-              <b style="font-size:13.5px">My Manual Time Correction Requests (${esc(myCorrections.length)})</b>
-              <button class="pill p" id="emp-req-corr-btn">+ Request Time Correction</button>
-            </div>
-            <div style="margin-top:10px">
-              ${myCorrections.length ? myCorrections.slice(0, 8).map(c => `
-                <div class="row" style="margin-top:0;margin-bottom:8px">
-                  <div class="gr">
-                    <div><b>${esc(c.target_date)}</b> • ${c.delta_minutes >= 0 ? "+" : ""}${esc(c.delta_minutes)}m (${esc(c.project_name || "General")})</div>
-                    <div class="sub">${esc(c.reason || "")}</div>
-                  </div>
-                  <span class="tag ${c.status === "Approved" ? "ok" : c.status === "Rejected" ? "er" : "wr"}">${esc(c.status)}</span>
-                </div>`).join("") : `<div class="sub">No time correction requests submitted yet.</div>`}
-            </div>
           </div>`;
-
-        const tokToggle = document.getElementById("emp-ide-tok-toggle");
-        const cfgPre = document.getElementById("emp-ide-cfg-pre");
-        if (tokToggle && cfgPre) {
-          tokToggle.onclick = () => {
-            const hidden = cfgPre.classList.toggle("hide");
-            tokToggle.textContent = hidden ? "Reveal Config" : "Hide Config";
-          };
-        }
-        const tokCopy = document.getElementById("emp-ide-tok-copy");
-        if (tokCopy && extSnippet) {
-          tokCopy.onclick = () => {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(extSnippet).then(() => toast("IDE extension JSON copied", "ok")).catch(() => toast("Copy from revealed block", "wr"));
-            }
-          };
-        }
-        const reqBtn = document.getElementById("emp-req-corr-btn");
-        if (reqBtn) {
-          reqBtn.onclick = () => {
-            const box = $("#modal-box");
-            box.classList.remove("wide");
-            box.innerHTML = `
-              <div class="hd"><h2>Request Working Hours Adjustment</h2><button class="pill" onclick="closeModal()">✕</button></div>
-              <p class="sub" style="margin-bottom:12px">Submit verified offline work or IDE restart gaps for CEO / Admin approval.</p>
-              <div class="field"><label>Date</label><input id="emp-mc-date" type="date" value="${esc(todayIso)}"></div>
-              <div class="field"><label>Adjustment (minutes)</label><input id="emp-mc-mins" type="number" min="-720" max="720" value="30"></div>
-              <div class="field"><label>Project</label><select id="emp-mc-proj"><option value="">General</option>${(db.projects || []).map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select></div>
-              <div class="field"><label>Reason</label><textarea id="emp-mc-reason" rows="3" placeholder="Explain offline work or disconnection reason..."></textarea></div>
-              <div class="top" style="margin-top:14px;justify-content:flex-end">
-                <button class="pill" onclick="closeModal()">Cancel</button>
-                <button class="pill p" id="emp-mc-save">Submit Request</button>
-              </div>`;
-            $("#modal-layer").classList.remove("hide");
-            $("#emp-mc-save").onclick = () => {
-              const dt = ($("#emp-mc-date").value || "").trim();
-              const mins = Math.round(Number($("#emp-mc-mins").value) || 0);
-              const reason = ($("#emp-mc-reason").value || "").trim();
-              const pSel = $("#emp-mc-proj");
-              const pOpt = pSel.options[pSel.selectedIndex];
-              if (!dt || !mins || !reason) {
-                toast("Date, non-zero minutes, and reason are required", "er");
-                return;
-              }
-              const dbNow = HynaDB.load();
-              dbNow.ide_time_corrections = dbNow.ide_time_corrections || [];
-              dbNow.ide_time_corrections.unshift({
-                id: uid("itc"),
-                employee_id: myEmpId,
-                employee_name: actor.name || "Employee",
-                session_id: null,
-                target_date: dt,
-                delta_minutes: mins,
-                project_id: pSel.value || null,
-                project_name: pSel.value && pOpt ? pOpt.textContent : "General",
-                reason,
-                status: "Pending",
-                requested_by: actor.email || myEmpId,
-                requested_at: new Date().toISOString(),
-                reviewed_by: "",
-                reviewed_at: null,
-                review_note: ""
-              });
-              HynaDB.save(dbNow);
-              closeModal();
-              renderEmployeeModule("settings", "Settings");
-              toast("Time correction request submitted", "ok");
-            };
-          };
-        }
 
         const photoBtn = document.getElementById("emp-prof-photo-btn");
         const photoInp = document.getElementById("emp-prof-photo-inp");
@@ -5858,6 +5932,78 @@
 
     function openTeamMemberModal(empId) {
       const db = HynaDB.load();
+      if (empId === "__ceo__") {
+        const c = (db.ceo_profile && typeof db.ceo_profile === "object") ? db.ceo_profile : {};
+        const fullName = c.fullName || "Vignesh V L";
+        const designation = c.designation || "Founder & CEO";
+        const hasPhoto = HynaDB.isSafeImageDataUrl(c.photoDataUrl) && Boolean(c.photoDataUrl);
+        const initials = fullName.split(/\s+/).map(w => w[0]).join("").toUpperCase().slice(0, 2);
+        const skills = []
+          .concat(Array.isArray(c.technicalSkills) ? c.technicalSkills : [])
+          .concat(Array.isArray(c.leadershipSkills) ? c.leadershipSkills : [])
+          .filter(Boolean);
+        const eduList = Array.isArray(c.education) ? c.education : [];
+        const certList = []
+          .concat(Array.isArray(c.certifications) ? c.certifications : [])
+          .concat(Array.isArray(c.achievements) ? c.achievements : [])
+          .filter(Boolean);
+        const projCount = (db.projects || []).length;
+        const box = $("#modal-box");
+        box.classList.add("wide");
+        box.innerHTML = `
+          <div class="hd">
+            <h2>Executive Profile</h2>
+            <button class="pill" onclick="closeModal()">✕</button>
+          </div>
+          <div class="team-card-top" style="margin-bottom:16px">
+            <div class="team-avatar-sq" style="width:82px;height:82px;font-size:26px;background:#eef2ff;color:#4f46e5">
+              ${hasPhoto ? `<img src="${c.photoDataUrl}" alt="${esc(fullName)}">` : esc(initials)}
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span style="font-size:20px;font-weight:800;color:#0f1230">${esc(fullName)}</span>
+                <span class="team-verified">✓</span>
+                <span class="tag">Founder &amp; CEO</span>
+              </div>
+              <div class="team-card-role" style="font-size:13.5px;margin-top:3px">${esc(designation)} • ${projCount} project${projCount === 1 ? "" : "s"}</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                ${c.email ? `<span class="team-skill-pill">✉ ${esc(c.email)}</span>` : ""}
+                ${c.phone ? `<span class="team-skill-pill">☎ ${esc(c.phone)}</span>` : ""}
+                ${c.location ? `<span class="team-skill-pill">📍 ${esc(c.location)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+            <div class="card" style="padding:14px 16px">
+              <div style="font-weight:800;font-size:13px;margin-bottom:6px;color:var(--tx)">About / Bio</div>
+              <div class="sub" style="line-height:1.6">${c.bio ? esc(c.bio) : "Founder & CEO at Hyna Studio."}</div>
+              <div style="font-weight:800;font-size:13px;margin:14px 0 6px;color:var(--tx)">Education</div>
+              <div class="sub" style="line-height:1.6">
+                ${eduList.length ? eduList.map(ed => `<div><b>${esc(ed.degree || "")}</b>${ed.department ? ` — ${esc(ed.department)}` : ""}${ed.institution ? `<br>${esc(ed.institution)}` : ""}${ed.startYear || ed.endYear ? ` (${esc(ed.startYear || "")}–${esc(ed.endYear || "")})` : ""}</div>`).join("") : "Not yet added in Settings."}
+              </div>
+            </div>
+            <div class="card" style="padding:14px 16px">
+              <div style="font-weight:800;font-size:13px;margin-bottom:8px;color:var(--tx)">Skills &amp; Expertise</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+                ${skills.length ? skills.map(sk => `<span class="team-skill-pill">${esc(sk)}</span>`).join("") : `<span class="sub">Leadership &amp; Engineering</span>`}
+              </div>
+              <div style="font-weight:800;font-size:13px;margin-bottom:6px;color:var(--tx)">Experience &amp; Certifications</div>
+              <div class="sub" style="line-height:1.6">${c.currentPosition ? `<b>${esc(c.currentPosition)}</b><br>` : ""}${c.previousExperience ? esc(c.previousExperience) : ""}${certList.length ? `<br><b>Highlights:</b> ${esc(certList.join(", "))}` : ""}</div>
+              ${(c.linkedinUrl || c.githubUrl || c.portfolioUrl) ? `
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                  ${c.linkedinUrl ? `<a class="pill" href="${esc(HynaDB.safeExternalUrl(c.linkedinUrl))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">LinkedIn ↗</a>` : ""}
+                  ${c.githubUrl ? `<a class="pill" href="${esc(HynaDB.safeExternalUrl(c.githubUrl))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">GitHub ↗</a>` : ""}
+                  ${c.portfolioUrl ? `<a class="pill" href="${esc(HynaDB.safeExternalUrl(c.portfolioUrl))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Portfolio ↗</a>` : ""}
+                </div>` : ""}
+            </div>
+          </div>
+          <div class="top" style="margin-top:16px;justify-content:flex-end">
+            <button class="pill" onclick="closeModal()">Close</button>
+          </div>
+        `;
+        $("#modal-layer").classList.remove("hide");
+        return;
+      }
       const emp = (db.employees || []).find(e => e.id === empId);
       if (!emp) { toast("Team member profile not found"); return; }
       const p = HynaDB.getEmployeeProfile(db, emp);
