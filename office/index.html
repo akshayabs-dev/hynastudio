@@ -1553,25 +1553,12 @@
 
       var pendingResetEmployee = null;
 
-      // Demo credentials per role
-      var demoCreds = {
-        ceo: { email: 'vigneshvelappan73051@gmail.com', pass: 'ceo@2026' },
-        manager: { email: 'manager@hynastudio.com', pass: 'manager@2026' },
-        hr: { email: 'hr@hynastudio.com', pass: 'hr@2026' },
-        employee: { email: 'employee@hynastudio.com', pass: 'emp@2026' }
+      // Authorized CEO/Admin credentials
+      var adminCreds = {
+        'vigneshvelappan73051@gmail.com': { pass: 'ceo@2026', role: 'ceo', name: 'Vignesh (CEO)' },
+        'ceo@hynastudio.com': { pass: 'ceo@2026', role: 'ceo', name: 'Vignesh (CEO)' },
+        'admin@hynastudio.com': { pass: 'admin@2026', role: 'admin', name: 'Admin' }
       };
-
-      // Auto-fill credentials when role changes
-      function fillCreds() {
-        var creds = demoCreds[roleSelect.value] || demoCreds.employee;
-        emailInput.value = creds.email;
-        pw.value = creds.pass;
-        emailInput.classList.remove('input-error');
-        emailError.classList.remove('show');
-        pw.classList.remove('input-error');
-        pwError.classList.remove('show');
-      }
-      roleSelect.addEventListener('change', fillCreds);
 
       // Start with empty fields on page load
       emailInput.value = '';
@@ -1677,14 +1664,11 @@
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       }
 
-      // Auto-detect role from email
+      // Authorized executive email map
       var emailRoleMap = {
         'vigneshvelappan73051@gmail.com': 'ceo',
         'ceo@hynastudio.com': 'ceo',
-        'admin@hynastudio.com': 'admin',
-        'manager@hynastudio.com': 'manager',
-        'hr@hynastudio.com': 'hr',
-        'employee@hynastudio.com': 'employee'
+        'admin@hynastudio.com': 'admin'
       };
 
       function getDirectoryDb() {
@@ -1701,6 +1685,8 @@
       function findEmployeeByEmail(email) {
         var norm = (email || '').trim().toLowerCase();
         var db = getDirectoryDb();
+        var deletedEmails = Array.isArray(db.deleted_employee_emails) ? db.deleted_employee_emails.map(function (x) { return String(x).toLowerCase(); }) : [];
+        if (deletedEmails.indexOf(norm) !== -1) return null;
         var list = db.employees || [];
         for (var i = 0; i < list.length; i++) {
           if ((list[i].email || '').trim().toLowerCase() === norm) {
@@ -1739,6 +1725,7 @@
 
         if (!cleanEmail || !isValidEmail(cleanEmail)) {
           emailInput.classList.add('input-error');
+          emailError.textContent = "Please enter a valid email address";
           emailError.classList.add('show');
           valid = false;
         }
@@ -1751,24 +1738,57 @@
 
         if (!valid) return;
 
+        var adminAccount = adminCreds[cleanEmail] || null;
         var matchedEmp = findEmployeeByEmail(cleanEmail);
 
-        // Check if employee has a temporary password or specific password set
-        if (matchedEmp) {
-          if (matchedEmp.temp_password && enteredPass === matchedEmp.temp_password) {
-            // Valid temporary password: prompt create new password
-            cta.classList.add('loading');
-            setTimeout(function () {
-              cta.classList.remove('loading');
-              switchToCreatePasswordView(matchedEmp);
-            }, 600);
-            return;
-          } else if (matchedEmp.password && enteredPass !== matchedEmp.password) {
+        if (adminAccount) {
+          if (enteredPass !== adminAccount.pass) {
             pw.classList.add('input-error');
-            pwError.textContent = "Incorrect password for this corporate account";
+            pwError.textContent = "Incorrect password for CEO / Admin account";
             pwError.classList.add('show');
             return;
           }
+        } else if (matchedEmp) {
+          var empStatus = String(matchedEmp.status || '').toLowerCase();
+          if (empStatus === 'inactive' || empStatus === 'terminated' || empStatus === 'suspended') {
+            emailInput.classList.add('input-error');
+            emailError.textContent = "This employee account is inactive. Contact Admin.";
+            emailError.classList.add('show');
+            return;
+          }
+          if (matchedEmp.temp_password) {
+            if (enteredPass === matchedEmp.temp_password) {
+              // Valid temporary password: prompt create new password
+              cta.classList.add('loading');
+              setTimeout(function () {
+                cta.classList.remove('loading');
+                switchToCreatePasswordView(matchedEmp);
+              }, 600);
+              return;
+            }
+            pw.classList.add('input-error');
+            pwError.textContent = "Incorrect temporary password. Check your invitation email.";
+            pwError.classList.add('show');
+            return;
+          } else if (matchedEmp.password) {
+            if (enteredPass !== matchedEmp.password) {
+              pw.classList.add('input-error');
+              pwError.textContent = "Incorrect password for this corporate account";
+              pwError.classList.add('show');
+              return;
+            }
+          } else {
+            pw.classList.add('input-error');
+            pwError.textContent = "Account pending activation. Ask Admin to send your temporary password.";
+            pwError.classList.add('show');
+            return;
+          }
+        } else {
+          // Third-party / unregistered email is non-authenticated
+          emailInput.classList.add('input-error');
+          emailError.textContent = "Non-authenticated: Only employees added by Admin can sign in.";
+          emailError.classList.add('show');
+          return;
         }
 
         // Show loading state
@@ -1782,24 +1802,21 @@
           }
         } catch (err) { }
 
-        // Resolve user identity from demo role map or persisted employee directory
+        // Resolve authenticated identity from Admin account or Admin-added employee directory
         setTimeout(function () {
-          var isAdminEmail = cleanEmail === 'vigneshvelappan73051@gmail.com' || cleanEmail === 'ceo@hynastudio.com' || cleanEmail === 'admin@hynastudio.com';
-          var role = isAdminEmail ? (cleanEmail === 'admin@hynastudio.com' ? 'admin' : 'ceo') : (emailRoleMap[cleanEmail] || (matchedEmp ? 'employee' : document.getElementById('role').value));
-          var isAdminRole = isAdminEmail || role === 'ceo' || role === 'admin';
+          var isAdminAccount = !!adminAccount;
+          var role = isAdminAccount ? adminAccount.role : 'employee';
+          sessionStorage.setItem('hyna_auth_verified', '1');
           sessionStorage.setItem('hyna_role', role);
           sessionStorage.setItem('hyna_user_email', cleanEmail);
-          if (isAdminEmail) {
+          if (isAdminAccount) {
             sessionStorage.setItem('hyna_user_id', 'ceo');
-            sessionStorage.setItem('hyna_user_name', cleanEmail === 'admin@hynastudio.com' ? 'Admin' : 'Vignesh (CEO)');
-          } else if (matchedEmp) {
+            sessionStorage.setItem('hyna_user_name', adminAccount.name);
+          } else {
             sessionStorage.setItem('hyna_user_id', matchedEmp.id);
             sessionStorage.setItem('hyna_user_name', matchedEmp.name);
-          } else {
-            sessionStorage.removeItem('hyna_user_id');
-            sessionStorage.setItem('hyna_user_name', isAdminRole ? 'Vignesh (CEO)' : cleanEmail.split('@')[0]);
           }
-          navigateWithSplash(cta, isAdminRole ? '/office/admin.html' : '/office/employee.html');
+          navigateWithSplash(cta, isAdminAccount ? '/office/admin.html' : '/office/employee.html');
         }, 450);
       });
 
@@ -1858,6 +1875,7 @@
           }
 
           // Sign in directly to employee workspace
+          sessionStorage.setItem('hyna_auth_verified', '1');
           sessionStorage.setItem('hyna_role', 'employee');
           sessionStorage.setItem('hyna_user_email', pendingResetEmployee.email.toLowerCase());
           sessionStorage.setItem('hyna_user_id', pendingResetEmployee.id);
