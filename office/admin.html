@@ -6544,8 +6544,7 @@
           email === "vigneshvelappan73051@gmail.com" ||
           email === "ceo@hynastudio.com" ||
           email === "admin@hynastudio.com" ||
-          storedId === "ceo" ||
-          !email;
+          storedId === "ceo";
 
         if (isCeo) {
           return {
@@ -6573,10 +6572,11 @@
         }
 
         return {
-          id: storedId || ("guest_" + (email || storedRole)),
-          role: "employee",
-          email: email || "employee@hynastudio.com",
-          name: storedName || "Employee"
+          id: "",
+          role: "unauthenticated",
+          email: email || "",
+          name: storedName || "Unauthenticated",
+          authenticated: false
         };
       },
 
@@ -16536,17 +16536,40 @@ Chief Executive Officer | HynaStudio`;
     /* Initialize Swipe Track Interactions */
     initSwipeInteraction();
 
-    /* Initialize Application */
-    if (typeof syncCeoShellIdentity === "function") {
-      syncCeoShellIdentity();
-    } else if (typeof HynaDB !== "undefined") {
-      const topUser = HynaDB.resolveCurrentUser();
-      const tbN = document.getElementById('tb-user-name');
-      const tbE = document.getElementById('tb-user-email');
-      if (tbN && topUser.name) tbN.textContent = topUser.name;
-      if (tbE && topUser.email) tbE.textContent = topUser.email;
+    function enforceAuthenticatedAdminSession() {
+      const verified = sessionStorage.getItem("hyna_auth_verified") === "1";
+      const email = (sessionStorage.getItem("hyna_user_email") || "").trim().toLowerCase();
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
+      const isAllowed = verified && email && actor && HynaDB.isAdmin(actor);
+      if (!isAllowed) {
+        try {
+          sessionStorage.removeItem("hyna_auth_verified");
+          sessionStorage.removeItem("hyna_role");
+          sessionStorage.removeItem("hyna_user_email");
+          sessionStorage.removeItem("hyna_user_id");
+          sessionStorage.removeItem("hyna_user_name");
+        } catch (e) {}
+        if (window.location && typeof window.location.replace === "function") {
+          window.location.replace("/office/index.html");
+        }
+        return false;
+      }
+      return true;
     }
-    renderEmployees();
+
+    /* Initialize Application */
+    if (enforceAuthenticatedAdminSession()) {
+      if (typeof syncCeoShellIdentity === "function") {
+        syncCeoShellIdentity();
+      } else if (typeof HynaDB !== "undefined") {
+        const topUser = HynaDB.resolveCurrentUser();
+        const tbN = document.getElementById('tb-user-name');
+        const tbE = document.getElementById('tb-user-email');
+        if (tbN && topUser.name) tbN.textContent = topUser.name;
+        if (tbE && topUser.email) tbE.textContent = topUser.email;
+      }
+      renderEmployees();
+    }
 
     if (typeof HynaSupabase !== "undefined") {
       HynaSupabase.init({
